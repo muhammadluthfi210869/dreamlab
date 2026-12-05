@@ -113,6 +113,7 @@ export const SITE_PATHS: string[] = [
   "checklist-legalitas-brand-kosmetik",
   "contact-medsos",
   "contact-us",
+  "contoh-branding-parfum-lokal",
   "contoh-kalimat-iklan-kosmetik-unik",
   "copper-tripeptide-1-anti-aging-skincare",
   "custom-formula-vs-formula-siap-pakai",

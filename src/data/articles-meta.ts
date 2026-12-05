@@ -4941,6 +4941,30 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 6
   },
   {
+    "slug": "/contoh-branding-parfum-lokal",
+    "title": "Mau Mulai Bisnis Parfum? Pelajari Cara 5 Brand Lokal Menjual Gaya Hidup Lewat Aroma",
+    "publishDate": "2026-12-05T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Panduan Bisnis",
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "contoh branding parfum lokal",
+      "branding parfum lokal",
+      "bisnis parfum",
+      "positioning parfum",
+      "maklon parfum",
+      "HMNS",
+      "SAFF & Co",
+      "Mykonos",
+      "Kahf"
+    ],
+    "featuredImage": "/images/artikel-contoh-branding-parfum-lokal/contoh_branding_parfum_lokal_cover.jpg",
+    "excerpt": "Saat membaca nama Matcha Latte atau Humbling Forest, Anda langsung membayangkan suasananya. Pelajari cara 5 brand parfum lokal menentukan positioning dan cerita aroma.",
+    "readingMinutes": 9
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
