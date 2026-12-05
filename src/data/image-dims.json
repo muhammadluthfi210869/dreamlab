@@ -2623,10 +2623,6 @@
     "height": 1024,
     "width": 1024
   },
-  "/assets/images/blog/maklon_kosmetik_agustus_promo_dreamlab.webp": {
-    "width": 1229,
-    "height": 819
-  },
   "/assets/images/blog/maklon_kosmetik_aquamist.jpg": {
     "height": 1280,
     "width": 1024
@@ -2784,10 +2780,6 @@
     "height": 1707
   },
   "/assets/images/blog/promo_maklon_babycare_terbaik.webp": {
-    "width": 1080,
-    "height": 1350
-  },
-  "/assets/images/blog/promo_maklon_haircare_terbaik.webp": {
     "width": 1080,
     "height": 1350
   },
@@ -4512,6 +4504,14 @@
     "width": 910
   },
   "/images/artikel-cara-membuat-brief-produk-haircare/contoh_brief_singkat_target_konsumen.jpg": {
+    "height": 576,
+    "width": 1024
+  },
+  "/images/artikel-cara-membuat-brief-sampel-parfum/cara_membuat_brief_sampel_parfum_cover.jpg": {
+    "height": 576,
+    "width": 1024
+  },
+  "/images/artikel-cara-membuat-brief-sampel-parfum/empat_langkah_brief_sampel_parfum.jpg": {
     "height": 576,
     "width": 1024
   },

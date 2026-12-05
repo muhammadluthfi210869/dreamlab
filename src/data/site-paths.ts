@@ -66,6 +66,7 @@ export const SITE_PATHS: string[] = [
   "cara-hitunghpp-produk-kosmeti",
   "cara-membuat-brand-body-butter",
   "cara-membuat-brief-produk-haircare",
+  "cara-membuat-brief-sampel-parfum",
   "cara-membuat-deodorant-balm-custom",
   "cara-membuat-hb-dosting-sendiri",
   "cara-membuat-lulur-ampas-kopi",

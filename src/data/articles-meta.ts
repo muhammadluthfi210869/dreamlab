@@ -4920,6 +4920,27 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 12
   },
   {
+    "slug": "/cara-membuat-brief-sampel-parfum",
+    "title": "Anda Ingin Memulai Bisnis Parfum? Begini Cara Membuat Brief Sampel Pertama Anda",
+    "publishDate": "2026-12-05T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Panduan Bisnis",
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "cara membuat brief sampel parfum",
+      "contoh brief parfum",
+      "cara menjelaskan aroma parfum",
+      "brief maklon parfum",
+      "maklon parfum",
+      "bisnis parfum"
+    ],
+    "featuredImage": "/images/artikel-cara-membuat-brief-sampel-parfum/cara_membuat_brief_sampel_parfum_cover.jpg",
+    "excerpt": "Seperti apa “wangi segar” yang Anda bayangkan? Pelajari cara menjelaskannya ke tim maklon lewat panduan empat langkah dan contoh brief parfum yang bisa langsung Anda kirim.",
+    "readingMinutes": 6
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
