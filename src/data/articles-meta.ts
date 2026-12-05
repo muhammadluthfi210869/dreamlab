@@ -4965,6 +4965,26 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 9
   },
   {
+    "slug": "/peluang-bisnis-foot-spray-postbiotik",
+    "title": "Peluang Bisnis Foot Spray: Inovasi Postbiotic Cooling Foot Odor Spray untuk Brand Kosmetik Anda",
+    "publishDate": "2026-12-05T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Tren & Inovasi",
+      "Panduan Bisnis"
+    ],
+    "tags": [
+      "Peluang bisnis foot spray",
+      "Maklon foot spray",
+      "inovasi kosmetik postbiotik",
+      "bisnis foot care",
+      "maklon kosmetik DreamLab"
+    ],
+    "featuredImage": "/images/artikel-peluang-bisnis-foot-spray-postbiotik/peluang_bisnis_foot_spray_postbiotik_cover.jpg",
+    "excerpt": "Temukan peluang bisnis foot spray postbiotik dengan inovasi cooling sensation dan odor control. Mulai brand kosmetik Anda bersama DreamLab, Juaranya Formula.",
+    "readingMinutes": 10
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

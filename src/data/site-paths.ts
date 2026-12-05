@@ -408,6 +408,7 @@ export const SITE_PATHS: string[] = [
   "parfum/metaads",
   "peluang-bangun-brand-moisturizer-pdrn",
   "peluang-bisnis-deodorant-ditrend-sport",
+  "peluang-bisnis-foot-spray-postbiotik",
   "peluang-bisnis-hair-care-keratin",
   "peluang-bisnis-parfum",
   "peluang-bisnis-skincare-irt",
