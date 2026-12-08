@@ -5005,6 +5005,20 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 6
   },
   {
+    "slug": "/maklon-kosmetik-samarinda",
+    "title": "Maklon Kosmetik Samarinda BPOM & MOQ Fleksibel",
+    "publishDate": "2026-12-08T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik",
+      "Panduan Bisnis"
+    ],
+    "tags": [],
+    "featuredImage": "/images/artikel-maklon-kosmetik-samarinda/maklon-kosmetik-samarinda.webp",
+    "excerpt": "Cari jasa maklon kosmetik Samarinda? Dreamlab hadir dengan formula eksklusif 1 Client 1 Formula, MOQ fleksibel, dan pendampingan BPOM serta Halal.",
+    "readingMinutes": 6
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
