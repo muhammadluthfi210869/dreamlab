@@ -5033,6 +5033,20 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 7
   },
   {
+    "slug": "/tren-skincare-2027",
+    "title": "Tren Skincare 2027: 5 Inovasi Produk yang Bisa Dikembangkan untuk Brand Anda",
+    "publishDate": "2026-12-08T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Tren & Inovasi",
+      "Formula & R&D"
+    ],
+    "tags": [],
+    "featuredImage": "/images/artikel-tren-skincare-2027/tren_skincare_2027_cover.webp",
+    "excerpt": "Kenali 5 tren skincare 2027, mulai dari biotechnology skincare hingga intensive ampoule, dan kembangkan inovasi brand Anda bersama DreamLab.",
+    "readingMinutes": 5
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

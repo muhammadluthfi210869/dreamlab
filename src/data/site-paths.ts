@@ -617,6 +617,7 @@ export const SITE_PATHS: string[] = [
   "tren-cleanical-beauty-produk-skincare-paling-dicari-tahun-2026",
   "tren-memulai-bisnis-skincare-2025",
   "tren-parfum-arab-bisnis-maklon-dreamlab",
+  "tren-skincare-2027",
   "tren-sunscreen-2025-6-produk-yang-siap-jadi-bisnis",
   "trend-aroma-parfum-disukai-market-2026",
   "trend-body-care-2025-produk-viral-tiktok-shopee-dreamlab-maklon-kosmetik",
