@@ -612,6 +612,7 @@ export const SITE_PATHS: string[] = [
   "tips-memilih-maklon-kosmetik-bpom",
   "tips-sukses-bisnis-parfum",
   "tren-aroma-parfum-2026-terbaru",
+  "tren-body-care-2027",
   "tren-brand-kosmetik-lokal-2025",
   "tren-cleanical-beauty-produk-skincare-paling-dicari-tahun-2026",
   "tren-memulai-bisnis-skincare-2025",

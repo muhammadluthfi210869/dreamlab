@@ -5019,6 +5019,20 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 6
   },
   {
+    "slug": "/tren-body-care-2027",
+    "title": "Tren Body Care 2027: Produk Seperti Apa yang Akan Dicari Konsumen?",
+    "publishDate": "2026-12-08T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Tren & Inovasi",
+      "Panduan Bisnis"
+    ],
+    "tags": [],
+    "featuredImage": "/images/artikel-tren-body-care-2027/tren_body_care_2027_cover.webp",
+    "excerpt": "Kenali 5 tren body care 2027, perubahan kebutuhan konsumen, bahan aktif, dan inovasi produk yang bisa Anda kembangkan bersama DreamLab.",
+    "readingMinutes": 7
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
