@@ -16,6 +16,8 @@ const WA_MSGS: Record<string, string> = {
   "google-deodorant": buildWaMessage("produk deodorant", "google-ads"),
   "google-kosmetik": buildWaMessage("produk kosmetik", "google-ads"),
   "google-bodycare": buildWaMessage("produk body care", "google-ads"),
+  "google-sunscreen": buildWaMessage("produk sunscreen", "google-ads"),
+  "google-moisturizer": buildWaMessage("produk moisturizer", "google-ads"),
 };
 
 export default function ThankYouGoogleAds() {

@@ -137,6 +137,7 @@ export function normalizeCrmSource(input: {
   if (
     lowSrc.includes('google-ads') ||
     lowSrc.includes('google ads') ||
+    (lowSrc.startsWith('google-') && lowSrc !== 'google-organic' && lowSrc !== 'google-search') ||
     utmSrc === 'google' ||
     page.includes('/google-ads') ||
     page.includes('/thankyou/google') ||

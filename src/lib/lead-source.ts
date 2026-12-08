@@ -197,7 +197,13 @@ export function getLeadSource(pathname?: string): string {
 export function normalizeLeadSource(raw?: string | null): string {
   const r = (raw || '').toLowerCase().trim();
   if (r.startsWith('meta-') || r === 'metaads' || r === 'meta' || r === 'meta-ads') return 'metaads';
-  if (r === 'google-ads' || r === 'googleads') return 'google-ads';
+  if (
+    r === 'google-ads' ||
+    r === 'googleads' ||
+    (r.startsWith('google-') && r !== 'google-organic' && r !== 'google-search')
+  ) {
+    return 'google-ads';
+  }
   if (r === 'medsos' || r === 'linktree' || r === 'social' || r === 'social-media' || r === 'media-sosial') return 'medsos';
   if (r === 'ads' || r === 'direct') return 'ads';
   if (r === 'dreampreneur' || r.startsWith('dreampreneur')) return 'dreampreneur';

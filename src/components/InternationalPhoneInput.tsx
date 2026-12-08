@@ -35,6 +35,9 @@ export function InternationalPhoneInput({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
+  const lastEmittedValueRef = useRef<string>(value);
+  const valueRef = useRef<string>(value);
+  valueRef.current = value;
 
   // Current active country object
   const activeCountry = useMemo(() => {
@@ -72,10 +75,44 @@ export function InternationalPhoneInput({
     };
   }, [isOpen]);
 
-  // Sync validation whenever value prop is pre-filled or updated externally (e.g. autofill)
+  // Handle phone input changes & paste & browser autofill
+  const handleInputChange = (raw: string) => {
+    let clean = raw;
+
+    // If pasted or autofilled full international number with '+' e.g. +60123456789 or +62812...
+    if (clean.trim().startsWith('+')) {
+      const check = validateAndNormalizePhone(clean, selectedCountry);
+      if (check.countryIso2 && check.countryIso2 !== selectedCountry) {
+        setSelectedCountry(check.countryIso2 as CountryCode);
+      }
+    }
+
+    // Strip leading +62 or 62 for display if country is ID so it doesn't show "+62 +62812..."
+    if (selectedCountry === 'ID') {
+      const compact = clean.trim().replace(/[\s\-().]/g, '');
+      if (/^\+?628[0-9]{7,13}$/.test(compact)) {
+        clean = `0${compact.replace(/^\+?62/, '')}`;
+      }
+    }
+
+    const validation = validateAndNormalizePhone(clean, selectedCountry);
+    lastEmittedValueRef.current = clean;
+    onChange(clean, {
+      e164: validation.e164,
+      countryIso2: validation.countryIso2,
+      dialCode: validation.dialCode,
+      isValid: validation.isValid,
+    });
+  };
+
+  const handleInputChangeRef = useRef(handleInputChange);
+  handleInputChangeRef.current = handleInputChange;
+
+  // Sync validation whenever value prop is pre-filled or updated externally (e.g. localStorage / URL param)
   useEffect(() => {
-    if (value && value.trim()) {
+    if (value && value.trim() && value !== lastEmittedValueRef.current) {
       const validation = validateAndNormalizePhone(value, selectedCountry);
+      lastEmittedValueRef.current = value;
       onChange(value, {
         e164: validation.e164,
         countryIso2: validation.countryIso2,
@@ -91,48 +128,26 @@ export function InternationalPhoneInput({
     const el = phoneInputRef.current;
     if (!el) return;
     const syncFromDom = () => {
-      if (el.value && el.value !== value) {
-        handleInputChange(el.value);
+      if (el.value && el.value !== valueRef.current) {
+        handleInputChangeRef.current(el.value);
+      }
+    };
+    const handleAnimStart = (e: AnimationEvent) => {
+      if (e.animationName === 'dlAutofillStart') {
+        syncFromDom();
       }
     };
     el.addEventListener('change', syncFromDom);
     el.addEventListener('input', syncFromDom);
-    const timer = setInterval(syncFromDom, 400);
+    el.addEventListener('animationstart', handleAnimStart);
+    const timer = setInterval(syncFromDom, 350);
     return () => {
       el.removeEventListener('change', syncFromDom);
       el.removeEventListener('input', syncFromDom);
+      el.removeEventListener('animationstart', handleAnimStart);
       clearInterval(timer);
     };
-  });
-
-  // Handle phone input changes & paste & browser autofill
-  const handleInputChange = (raw: string) => {
-    let clean = raw;
-
-    // If pasted or autofilled full international number with '+' e.g. +60123456789 or +62812...
-    if (clean.startsWith('+')) {
-      const check = validateAndNormalizePhone(clean, selectedCountry);
-      if (check.countryIso2 && check.countryIso2 !== selectedCountry) {
-        setSelectedCountry(check.countryIso2 as CountryCode);
-      }
-    }
-
-    // Strip leading +62 or 62 for display if country is ID so it doesn't show "+62 +62812..."
-    if (selectedCountry === 'ID') {
-      const stripped = clean.trim().replace(/^\+?62[\s\-]?/, '0');
-      if (/^08[0-9\s\-]{7,14}$/.test(stripped)) {
-        clean = stripped;
-      }
-    }
-
-    const validation = validateAndNormalizePhone(clean, selectedCountry);
-    onChange(clean, {
-      e164: validation.e164,
-      countryIso2: validation.countryIso2,
-      dialCode: validation.dialCode,
-      isValid: validation.isValid,
-    });
-  };
+  }, []);
 
   const handleCountrySelect = (country: CountryItem) => {
     setSelectedCountry(country.iso2);

@@ -27,13 +27,11 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
   useMetaAdsCtaPixel(source === "meta_ads" ? "Maklon Body Care" : "");
 
   const handleCta = (location: string) => {
-    if (source === "google_ads") {
-      window.location.href = ctaHref;
-      return;
-    }
+    const resolvedSource = source === "google_ads" ? "google-bodycare" : "meta-bodycare";
+    const resolvedChannel = source === "google_ads" ? "google-ads" : "metaads";
     trackLeadEvent('consultation_cta_clicked', {
-      source: "meta-bodycare",
-      channel: "metaads",
+      source: resolvedSource,
+      channel: resolvedChannel,
       category: "Bodycare",
       location,
     });
@@ -359,17 +357,15 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
         <FloatingWhatsAppCTA onClick={() => handleCta("floating-whatsapp")} />
       </div>
 
-      {/* Lead Qualification Modal (Meta Ads Only) */}
-      {source === "meta_ads" && (
-        <LeadQualificationModal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          defaultCategory="Bodycare"
-          source="meta-bodycare"
-          channel="metaads"
-          landingPage="/maklon-bodycare-ads/"
-        />
-      )}
+      {/* Lead Qualification Modal */}
+      <LeadQualificationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        defaultCategory="Bodycare"
+        source={source === "google_ads" ? "google-bodycare" : "meta-bodycare"}
+        channel={source === "google_ads" ? "google-ads" : "metaads"}
+        landingPage={source === "google_ads" ? "/google-ads/maklon-body-care/" : "/maklon-bodycare-ads/"}
+      />
     </>
   );
 }

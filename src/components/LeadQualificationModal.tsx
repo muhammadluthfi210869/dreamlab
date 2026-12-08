@@ -119,6 +119,8 @@ export function LeadQualificationModal({
   const [phoneInput, setPhoneInput] = useState<string>('');
   const [selectedBudget, setSelectedBudget] = useState<BudgetOption | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const fullNameRef = useRef<string>('');
+  fullNameRef.current = fullName;
 
   const [phoneMeta, setPhoneMeta] = useState<{
     e164: string;
@@ -185,33 +187,39 @@ export function LeadQualificationModal({
     }
   }, [isOpen]);
 
-  // Auto-focus input Nama saat modal dibuka agar prompt Autofill browser/HP langsung muncul,
-  // serta sinkronkan perubahan DOM autofill browser ke state React
+  // Sinkronkan perubahan DOM autofill browser ke state React tanpa mereset timer di setiap ketikan
   useEffect(() => {
     if (!isOpen) return;
-    const focusTimer = setTimeout(() => {
-      if (nameInputRef.current && !nameInputRef.current.value) {
-        nameInputRef.current.focus();
-      }
-    }, 80);
-
     const el = nameInputRef.current;
+    if (!el) return;
+
     const syncNameFromDom = () => {
-      if (el && el.value && el.value !== fullName) {
+      if (el.value && el.value !== fullNameRef.current) {
         setFullName(el.value);
+        try {
+          if (el.value.trim().length >= 2) localStorage.setItem('dl_lead_name', el.value.trim());
+        } catch {}
       }
     };
-    el?.addEventListener('change', syncNameFromDom);
-    el?.addEventListener('input', syncNameFromDom);
-    const pollTimer = setInterval(syncNameFromDom, 400);
+
+    const handleAnimStart = (e: AnimationEvent) => {
+      if (e.animationName === 'dlAutofillStart') {
+        syncNameFromDom();
+      }
+    };
+
+    el.addEventListener('change', syncNameFromDom);
+    el.addEventListener('input', syncNameFromDom);
+    el.addEventListener('animationstart', handleAnimStart);
+    const pollTimer = setInterval(syncNameFromDom, 350);
 
     return () => {
-      clearTimeout(focusTimer);
-      el?.removeEventListener('change', syncNameFromDom);
-      el?.removeEventListener('input', syncNameFromDom);
+      el.removeEventListener('change', syncNameFromDom);
+      el.removeEventListener('input', syncNameFromDom);
+      el.removeEventListener('animationstart', handleAnimStart);
       clearInterval(pollTimer);
     };
-  }, [isOpen, fullName]);
+  }, [isOpen]);
 
   // Track modal open
   useEffect(() => {
@@ -251,7 +259,8 @@ export function LeadQualificationModal({
     };
   }, [isOpen]);
 
-  // Keep form mounted in DOM (hidden when closed) so Meta In-App Browser & mobile browser autofill engines detect the form on page load
+  if (!isOpen) return null;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -431,10 +440,12 @@ export function LeadQualificationModal({
         }
       }
 
-      // Pastikan mengarah ke Thank You page (wajib untuk tracking konversi Meta Ads Pixel & Google Ads)
+      // Pastikan mengarah ke Thank You page sesuai channel (Meta Ads, Google Ads, atau Organik)
       const thankYouBase =
         channel === 'google-ads'
           ? '/ads/thankyou/google-ads/'
+          : channel === 'other'
+          ? '/thankyou/google/'
           : '/ads/thankyou/metaads/';
 
       const thankYouParams = new URLSearchParams();
@@ -464,18 +475,24 @@ export function LeadQualificationModal({
 
   return (
     <div
-      className={
-        isOpen
-          ? 'fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto animate-fadeIn lead-qualification-modal'
-          : 'fixed -left-[9999px] top-0 w-px h-px overflow-hidden opacity-0 pointer-events-none'
-      }
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto animate-fadeIn lead-qualification-modal"
       role="dialog"
-      aria-modal={isOpen}
-      aria-hidden={!isOpen}
+      aria-modal="true"
       onClick={(e) => {
-        if (isOpen && e.target === e.currentTarget && !submitting && !redirecting) onClose();
+        if (e.target === e.currentTarget && !submitting && !redirecting) onClose();
       }}
     >
+      <style>{`
+        @keyframes dlAutofillStart { from { opacity: 0.99; } to { opacity: 1; } }
+        .lead-qualification-modal input:-webkit-autofill,
+        .lead-qualification-modal input:-webkit-autofill:hover,
+        .lead-qualification-modal input:-webkit-autofill:focus {
+          -webkit-text-fill-color: #0f172a !important;
+          -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+          box-shadow: 0 0 0 1000px #ffffff inset !important;
+          animation: dlAutofillStart 0.01s;
+        }
+      `}</style>
       <div className="relative w-full max-w-[480px] bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto transition-all">
         {/* Header - Dreamlab Smart Qualification */}
         <div className="relative px-5 py-5 sm:px-6 sm:py-5 bg-gradient-to-r from-[#0a1b38] via-[#0f2a58] to-[#163870] text-white overflow-hidden">
@@ -548,6 +565,7 @@ export function LeadQualificationModal({
             <form
               id="lead-qualification-form"
               name="lead-qualification-form"
+              method="post"
               onSubmit={handleSubmit}
               autoComplete="on"
               className="space-y-4"
@@ -578,7 +596,7 @@ export function LeadQualificationModal({
                     if (val !== fullName) setFullName(val);
                   }}
                   placeholder="Contoh: Rina Anggraini"
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white placeholder:text-slate-400 focus:border-[#0f2e6b] focus:ring-2 focus:ring-[#0f2e6b]/15 outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-200 bg-white placeholder:text-slate-400 focus:border-[#0f2e6b] focus:ring-2 focus:ring-[#0f2e6b]/15 outline-none transition-all"
                 />
               </div>
 
