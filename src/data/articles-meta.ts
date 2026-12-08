@@ -4985,6 +4985,26 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 10
   },
   {
+    "slug": "/maklon-kosmetik-pekanbaru",
+    "title": "Maklon Kosmetik untuk Brand di Pekanbaru: Custom Formula dan Notifikasi BPOM",
+    "publishDate": "2026-12-08T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik",
+      "Panduan Bisnis"
+    ],
+    "tags": [
+      "maklon kosmetik Pekanbaru",
+      "jasa maklon kosmetik Pekanbaru",
+      "biaya maklon kosmetik Pekanbaru",
+      "maklon skincare Pekanbaru",
+      "maklon kosmetik BPOM Pekanbaru"
+    ],
+    "featuredImage": "/images/artikel-maklon-kosmetik-pekanbaru/maklon_kosmetik_pekanbaru_cover.jpg",
+    "excerpt": "Panduan untuk Anda yang ingin membandingkan partner maklon berdasarkan sampel, biaya produk sampai Pekanbaru, dan pendampingan BPOM sebelum menyetujui produksi pertama.",
+    "readingMinutes": 6
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

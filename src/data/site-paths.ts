@@ -287,6 +287,7 @@ export const SITE_PATHS: string[] = [
   "maklon-kosmetik-mojokerto",
   "maklon-kosmetik-parfum-tangerang",
   "maklon-kosmetik-pasuruan",
+  "maklon-kosmetik-pekanbaru",
   "maklon-kosmetik-pemula-modal-kecil",
   "maklon-kosmetik-semarang",
   "maklon-kosmetik-serum-exosome-pdrn-dreamlab",
