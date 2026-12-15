@@ -121,6 +121,7 @@ export const SITE_PATHS: string[] = [
   "decorative",
   "dreamlab-kolaborasi-di-klifm-bongkar-strategi-bisnis-kosmetik",
   "dreamlab-markplus-conference-2027",
+  "dreamlab-markplus-conference-beauty-marketing-2027",
   "dupe-parfum-nagita-slavina-tahan-lama",
   "ectoin-vs-ceramide-skin-barrier",
   "en",

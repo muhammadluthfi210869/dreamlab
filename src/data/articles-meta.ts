@@ -5070,6 +5070,35 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 6
   },
   {
+    "slug": "/dreamlab-markplus-conference-beauty-marketing-2027",
+    "title": "DreamLab Berpartisipasi di MarkPlus Conference 2027: Membaca Tren Marketing dan Peluang Bisnis Kecantikan",
+    "publishDate": "2026-12-15T00:00:00+00:00",
+    "author": "DreamLab Marketing Insights",
+    "categories": [
+      "Event & Aktivitas",
+      "Panduan Bisnis",
+      "Tren & Inovasi",
+      "AIpreneur"
+    ],
+    "tags": [
+      "Tren beauty marketing 2027",
+      "Strategi marketing bisnis kecantikan",
+      "strategi brand beauty 2027",
+      "AI marketing",
+      "social commerce",
+      "affiliate marketing kosmetik",
+      "experiential marketing",
+      "DreamLab MarkPlus Conference 2027",
+      "ASEAN Marketing Summit",
+      "WEI ID",
+      "NIVEA",
+      "Grab"
+    ],
+    "featuredImage": "/images/artikel-dreamlab-markplus-conference-beauty-marketing-2027/dreamlab_markplus_booth_team_cover.webp",
+    "excerpt": "DreamLab berpartisipasi di MarkPlus Conference 2027. Kenali strategi AI, social commerce, affiliate marketing, dan peluang pertumbuhan brand kecantikan.",
+    "readingMinutes": 7
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
