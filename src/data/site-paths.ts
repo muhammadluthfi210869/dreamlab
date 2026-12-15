@@ -120,6 +120,7 @@ export const SITE_PATHS: string[] = [
   "cysteamine-alternatif-hydroquinone",
   "decorative",
   "dreamlab-kolaborasi-di-klifm-bongkar-strategi-bisnis-kosmetik",
+  "dreamlab-markplus-conference-2027",
   "dupe-parfum-nagita-slavina-tahan-lama",
   "ectoin-vs-ceramide-skin-barrier",
   "en",

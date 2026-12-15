@@ -5047,6 +5047,29 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 5
   },
   {
+    "slug": "/dreamlab-markplus-conference-2027",
+    "title": "DreamLab at MarkPlus Conference 2027: Membaca Perubahan Marketing dan Peluang Bisnis Kecantikan",
+    "publishDate": "2026-12-15T00:00:00+00:00",
+    "author": "DreamLab Marketing Insights",
+    "categories": [
+      "Event & Aktivitas",
+      "Tren & Inovasi",
+      "Panduan Bisnis",
+      "AIpreneur"
+    ],
+    "tags": [
+      "Tren beauty marketing 2027",
+      "Strategi marketing bisnis kecantikan",
+      "tren marketing 2027",
+      "strategi sampling produk kosmetik",
+      "DreamLab MarkPlus Conference 2027",
+      "ASEAN Marketing Summit"
+    ],
+    "featuredImage": "/images/artikel-dreamlab-markplus-conference-2027/dreamlab_markplus_conference_2027_cover.webp",
+    "excerpt": "DreamLab hadir di MarkPlus Conference 2027. Simak perubahan tren marketing, pemanfaatan AI, dan strategi pertumbuhan bisnis brand kecantikan.",
+    "readingMinutes": 6
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
