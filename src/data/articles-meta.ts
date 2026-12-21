@@ -5111,7 +5111,7 @@ export const articlesMeta: ArticleMeta[] =
     ],
     "featuredImage": "/images/artikel-moq-maklon-body-lotion/Hero_moq-maklon-body-lotion.webp",
     "excerpt": "Bingung menentukan MOQ maklon body lotion? Pahami faktor penentunya dan hitung stok awal dengan MOQ fleksibel Dreamlab. Konsultasi gratis sekarang.",
-    "readingMinutes": 17
+    "readingMinutes": 16
   },
   {
     "slug": "/jasa-maklon-kosmetik-di-jember",
