@@ -5130,6 +5130,28 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 17
   },
   {
+    "slug": "/jasa-maklon-body-lotion-surabaya",
+    "title": "Jasa Maklon Body Lotion Surabaya: Dari Formula sampai Siap Jual",
+    "publishDate": "2026-12-21T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik",
+      "Panduan Bisnis",
+      "Formula & R&D"
+    ],
+    "tags": [
+      "jasa maklon body lotion surabaya",
+      "maklon body lotion surabaya",
+      "maklon bodycare surabaya",
+      "pabrik maklon body lotion",
+      "custom formula body lotion",
+      "MOQ maklon body lotion"
+    ],
+    "featuredImage": "/images/artikel-jasa-maklon-body-lotion-surabaya/Hero_jasa-maklon-body-lotion-surabaya.webp",
+    "excerpt": "Bangun brand body lotion di Surabaya bersama DreamLab. Layanan custom formula, desain kemasan, legalitas BPOM & Halal, hingga produksi CPKB Grade A.",
+    "readingMinutes": 9
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

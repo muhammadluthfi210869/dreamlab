@@ -159,6 +159,7 @@ export const SITE_PATHS: string[] = [
   "inovasi-maklon-haircare-2026",
   "inspirasi-parfum-lokal-aroma-teh",
   "jasa-maklon-bar-soap-merek-sendiri",
+  "jasa-maklon-body-lotion-surabaya",
   "jasa-maklon-exfoliating-toner-aha-bha-pha-bpom",
   "jasa-maklon-kosmetik",
   "jasa-maklon-kosmetik-bandung",
