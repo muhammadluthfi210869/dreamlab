@@ -218,6 +218,7 @@ export const SITE_PATHS: string[] = [
   "maklon-body-care/sabun-whitening",
   "maklon-body-care/shower-gel",
   "maklon-body-care/soothing-gel",
+  "maklon-body-lotion-bayi",
   "maklon-body-lotion-dupe-highend",
   "maklon-body-serum",
   "maklon-body-wash-berkualitas-dan-bersertifikat-bpom",

@@ -5132,7 +5132,7 @@ export const articlesMeta: ArticleMeta[] =
   {
     "slug": "/jasa-maklon-body-lotion-surabaya",
     "title": "Jasa Maklon Body Lotion Surabaya: Dari Formula sampai Siap Jual",
-    "publishDate": "2026-12-21T00:00:00+00:00",
+    "publishDate": "2026-12-24T00:00:00+00:00",
     "author": "Dreamlab Maklon Kosmetik",
     "categories": [
       "Maklon Kosmetik",
@@ -5140,16 +5140,37 @@ export const articlesMeta: ArticleMeta[] =
       "Formula & R&D"
     ],
     "tags": [
-      "jasa maklon body lotion surabaya",
-      "maklon body lotion surabaya",
-      "maklon bodycare surabaya",
-      "pabrik maklon body lotion",
-      "custom formula body lotion",
-      "MOQ maklon body lotion"
+      "jasa maklon body lotion Surabaya",
+      "jasa maklon body lotion",
+      "maklon body lotion BPOM",
+      "pabrik body lotion Jawa Timur",
+      "biaya maklon body lotion",
+      "custom formula body lotion"
     ],
     "featuredImage": "/images/artikel-jasa-maklon-body-lotion-surabaya/Hero_jasa-maklon-body-lotion-surabaya.webp",
     "excerpt": "Bangun brand body lotion di Surabaya bersama DreamLab. Layanan custom formula, desain kemasan, legalitas BPOM & Halal, hingga produksi CPKB Grade A.",
     "readingMinutes": 9
+  },
+  {
+    "slug": "/maklon-body-lotion-bayi",
+    "title": "Maklon Body Lotion Bayi: Formula Lembut, Standar Keamanan, dan Persyaratan Regulasi",
+    "publishDate": "2026-12-21T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik",
+      "Formula & R&D",
+      "Legalitas & Regulasi"
+    ],
+    "tags": [
+      "maklon body lotion bayi",
+      "maklon baby lotion",
+      "maklon baby care",
+      "baby care BPOM",
+      "custom formula baby lotion"
+    ],
+    "featuredImage": "/images/artikel-maklon-body-lotion-bayi/Hero_maklon-body-lotion-bayi.webp",
+    "excerpt": "Bangun brand baby lotion yang aman dan legal bersama DreamLab. Simak 5 bahan lembut, standar keamanan, regulasi BPOM & Halal, serta alur maklon baby care.",
+    "readingMinutes": 10
   },
   {
     "slug": "/jasa-maklon-kosmetik-di-jember",
