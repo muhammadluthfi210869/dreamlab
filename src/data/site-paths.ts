@@ -421,6 +421,7 @@ export const SITE_PATHS: string[] = [
   "peluang-feminim-care-dalam-bisnis-pasar-yang-menjanjikan",
   "pengganti-hydroquinone-flek-hitam-aman",
   "penyebab-ingrown-hair",
+  "perbedaan-body-lotion-body-butter-body-cream-body-serum",
   "perbedaan-bpom-notifikasi-vs-izin-edar-kosmetik",
   "perbedaan-edp-edt",
   "perbedaan-micellar-water-dan-toner",

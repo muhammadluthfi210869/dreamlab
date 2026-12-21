@@ -5114,6 +5114,22 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 16
   },
   {
+    "slug": "/perbedaan-body-lotion-body-butter-body-cream-body-serum",
+    "title": "Perbedaan Body Lotion, Body Butter, Body Cream, Body Serum",
+    "publishDate": "2026-12-24T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Formula & R&D",
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "perbedaan body lotion, body butter, body cream, dan body serum"
+    ],
+    "featuredImage": "/images/artikel-perbedaan-body-lotion-body-butter-body-cream-body-serum/Hero_perbedaan-body-lotion-body-butter-body-cream-body-serum.webp",
+    "excerpt": "Bingung pilih formula bodycare? Pahami beda lotion, butter, cream, serum. Dreamlab bantu dengan 1 Klien 1 Formula, konsultasi gratis.",
+    "readingMinutes": 17
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
