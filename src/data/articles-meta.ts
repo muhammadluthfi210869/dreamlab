@@ -5173,6 +5173,27 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 10
   },
   {
+    "slug": "/bahan-aktif-brightening-body-lotion",
+    "title": "5 Bahan Aktif Brightening Body Lotion untuk Inovasi Brand 2027",
+    "publishDate": "2026-12-21T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Formula & R&D",
+      "Tren & Inovasi",
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "bahan aktif brightening body lotion",
+      "kandungan body lotion untuk kulit kusam",
+      "bahan aktif pencerah kulit",
+      "formula brightening body lotion",
+      "maklon brightening body lotion"
+    ],
+    "featuredImage": "/images/artikel-bahan-aktif-brightening-body-lotion/Hero_bahan-aktif-brightening-body-lotion.webp",
+    "excerpt": "Kenali 5 bahan aktif brightening body lotion, mulai dari niacinamide, tranexamic acid, alpha arbutin, vitamin C, hingga glutathione untuk inovasi brand 2027.",
+    "readingMinutes": 8
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

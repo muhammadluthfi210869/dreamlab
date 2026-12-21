@@ -35,6 +35,7 @@ export const SITE_PATHS: string[] = [
   "author/admin/page/8",
   "author/admin/page/9",
   "baby-care",
+  "bahan-aktif-brightening-body-lotion",
   "bahan-aktif-skincare-jerawat",
   "bahan-aktif-skincare-paling-dicari",
   "bahan-aktif-untuk-mengatasi-jerawat",
