@@ -5099,6 +5099,21 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 7
   },
   {
+    "slug": "/moq-maklon-body-lotion",
+    "title": "MOQ Maklon Body Lotion: Berapa Minimal Order untuk Brand Pemula?",
+    "publishDate": "2026-12-25T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "MOQ maklon body lotion"
+    ],
+    "featuredImage": "/images/artikel-moq-maklon-body-lotion/Hero_moq-maklon-body-lotion.webp",
+    "excerpt": "Bingung menentukan MOQ maklon body lotion? Pahami faktor penentunya dan hitung stok awal dengan MOQ fleksibel Dreamlab. Konsultasi gratis sekarang.",
+    "readingMinutes": 17
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

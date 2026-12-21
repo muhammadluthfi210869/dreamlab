@@ -356,6 +356,7 @@ export const SITE_PATHS: string[] = [
   "metaads/parfum",
   "metaads/skincare",
   "modal-bisnis-parfum",
+  "moq-maklon-body-lotion",
   "moq-maklon-kosmetik",
   "moq-maklon-skincare-untuk-pemula",
   "mudahnya-menjadi-owner-parfum-sendiri-ciptakan-brand-wewangian-eksklusif-tanpa-ribet",
