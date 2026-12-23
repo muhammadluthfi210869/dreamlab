@@ -5127,7 +5127,7 @@ export const articlesMeta: ArticleMeta[] =
     ],
     "featuredImage": "/images/artikel-perbedaan-body-lotion-body-butter-body-cream-body-serum/Hero_perbedaan-body-lotion-body-butter-body-cream-body-serum.webp",
     "excerpt": "Bingung pilih formula bodycare? Pahami beda lotion, butter, cream, serum. Dreamlab bantu dengan 1 Klien 1 Formula, konsultasi gratis.",
-    "readingMinutes": 17
+    "readingMinutes": 16
   },
   {
     "slug": "/jasa-maklon-body-lotion-surabaya",
