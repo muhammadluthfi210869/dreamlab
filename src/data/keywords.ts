@@ -232,7 +232,7 @@ const categoryKeywordsMap: Record<string, string[]> = {
 
 const categoryTitleMap: Record<string, string> = {
   skincare: "DREAMLAB | Jasa maklon Skincare Free Custom Formula",
-  parfum: "Maklon Parfum Custom & Private Label",
+  parfum: "Katalog Produk Maklon Parfum: EDP, Extrait, EDT & Body Mist",
   bodycare: "Jasa Maklon Body Care BPOM & Halal Terlengkap | Dreamlab",
   haircare: "Jasa Maklon Haircare BPOM & Halal Terdekat | Dreamlab",
   babycare: "Jasa Maklon Skincare Bayi BPOM & Halal Terlengkap | Dreamlab",
@@ -247,7 +247,7 @@ const categoryMetaDescriptionMap: Record<string, string> = {
   babycare: "Jasa maklon Skincare Bayi BPOM, CPKB & Halal: baby lotion, baby oil, baby wash, baby cologne & lainnya. Formula hypoallergenic, MOQ fleksibel. Konsultasi gratis",
   haircare: "Jasa maklon haircare BPOM, CPKB & Halal: shampoo, conditioner, hair tonic, hair mask & pomade. Formula custom, MOQ fleksibel. Konsultasi gratis dengan Dreamlab",
   footcare: "Jasa maklon foot care BPOM, CPKB & Halal: foot cream, scrub, spray, soak & serum. Formula custom, MOQ fleksibel. Konsultasi gratis dengan Dreamlab",
-  parfum: "Dreamlab Adalah pabrik parfum extrait de parfum, body mist, cologne, hingga parfum refill. Produksi di pabrik Halal, CPKB, BPOM.",
+  parfum: "Jelajahi katalog produk parfum maklon Dreamlab: Extrait de Parfum, EDP, EDT, EDC, Body Mist & Minyak Atsiri berstandar CPKB Grade A, BPOM, dan Halal.",
   decorative: "Jasa maklon decorative makeup BPOM & Halal dengan formula custom dan MOQ fleksibel. Konsultasi gratis bersama Dreamlab.",
 };
 

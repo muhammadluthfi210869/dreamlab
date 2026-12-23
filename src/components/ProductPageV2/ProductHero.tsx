@@ -52,7 +52,11 @@ export default function ProductHero({ categoryData, productData, subCategorySlug
     // 1. Special case for Parfum Category (legacy support or specific marketing needs)
     if (categoryData.slug === 'parfum') {
       return {
-        headline: <>Jasa Maklon <br /> {title} <span className="text-brand-orange">Premium</span> <br /> BPOM & Halal</>,
+        headline: isProductPage ? (
+          <>Jasa Maklon <br /> {title} <span className="text-brand-orange">Premium</span> <br /> BPOM &amp; Halal</>
+        ) : (
+          <>Katalog Produk <br /> {title} <span className="text-brand-orange">Maklon</span> <br /> BPOM &amp; Halal</>
+        ),
         description: "Ingin punya brand parfum sendiri? Dreamlab adalah solusi Anda untuk mengembangkan rangkaian wewangian — dari body mist, eau de cologne, eau de toilette, eau de parfum, hingga extrait de parfum — dengan aroma custom khas brand Anda.",
         image: "/new asset/background-visual-hero-section/parfum.webp",
         mobileImage: "/new asset/background-visual-hero-section/parfum.webp",
@@ -700,7 +704,7 @@ export default function ProductHero({ categoryData, productData, subCategorySlug
     if (categoryData.slug === 'skincare') {
       return {
         headline: <>Jasa Maklon <br /> {title} <span className="text-brand-orange">Premium</span> <br /> BPOM & Halal</>,
-        description: "Ingin punya brand skincare sendiri? Dreamlab adalah solusi Anda untuk mengembangkan rangkaian perawatan wajah — dari facial wash, toner, serum, moisturizer, sunscreen, hingga masker wajah — dengan formula custom sesuai konsep brand Anda. Lebih dari 1.000 produk telah dikembangkan di fasilitas bersertifikat CPKB Grade A, berizin BPOM RI dan Halal MUI.",
+        description: "29 formula siap maklon, dari facial wash, toner, serum, moisturizer, hingga sunscreen. Pilih formula dasar, sesuaikan bahan aktif, tekstur, dan kemasan, lalu kami urus BPOM, Halal, dan produksinya di pabrik CPKB Grade A.",
         image: getCategoryHeroImage(categoryData.slug, false, categoryData.heroImage),
         mobileImage: getCategoryHeroImage(categoryData.slug, true, categoryData.heroImage),
         ctaText: "FREE KONSULTASI BISNIS",

@@ -322,7 +322,7 @@ export const articlesMeta: ArticleMeta[] =
   },
   {
     "slug": "/rekomendasi-maklon-parfum-terbaik",
-    "title": "5 Rekomendasi Maklon Parfum Terbaik di Indonesia untuk Brand Lokal | Dreamlab",
+    "title": "Cara Memilih Partner Maklon Parfum Terbaik untuk Brand Lokal",
     "publishDate": "2026-10-10T10:00:00+00:00",
     "author": "Dreamlab Business Development",
     "categories": [
@@ -338,7 +338,7 @@ export const articlesMeta: ArticleMeta[] =
       "Panduan Bisnis Kosmetik"
     ],
     "featuredImage": "/asset artikel/MK Rekomendasi Maklon Parfum/maklo_parfum_terbaik_11zon_cover.jpg",
-    "excerpt": "Cari rekomendasi maklon parfum terbaik di Indonesia? Simak 5 pilihan maklon untuk brand, dari custom formula, R&D, packaging, legalitas hingga produksi.",
+    "excerpt": "Panduan cara memilih partner maklon parfum terbaik untuk brand lokal: 5 kriteria R&D, custom aroma, MOQ, legalitas BPOM, dan komparasi layanan.",
     "readingMinutes": 8
   },
   {
@@ -1521,7 +1521,7 @@ export const articlesMeta: ArticleMeta[] =
   },
   {
     "slug": "/maklon-parfum-dreamlab",
-    "title": "Pabrik Maklon Parfum untuk Bangun Brand Anda Bersama Dreamlab",
+    "title": "Jasa Maklon Parfum BPOM untuk Bangun Brand Anda | Dreamlab",
     "publishDate": "2026-09-17T08:00:00+00:00",
     "author": "Dreamlab Maklon Kosmetik",
     "categories": [
@@ -1535,7 +1535,7 @@ export const articlesMeta: ArticleMeta[] =
       "Dreamlab"
     ],
     "featuredImage": "aromatic-perfume-bottles-background-scaled.webp",
-    "excerpt": "Pabrik maklon parfum Dreamlab: Beauty Brand Development Partner untuk bangun brand wewangian sendiri. Custom formula, legalitas BPOM, hingga MOQ fleksibel.",
+    "excerpt": "Jasa maklon parfum Dreamlab: Beauty Brand Development Partner untuk bangun brand wewangian. 1.000+ brand & 5.000+ formula produk, BPOM & Halal.",
     "readingMinutes": 13
   },
   {
@@ -4688,7 +4688,7 @@ export const articlesMeta: ArticleMeta[] =
   },
   {
     "slug": "/jasa-maklon-kosmetik-kapasitas-produksi",
-    "title": "Jasa Maklon Kosmetik untuk Brand yang Membutuhkan Partner Produksi Tambahan",
+    "title": "Kapasitas Produksi Maklon Kosmetik untuk Partner Tambahan Brand",
     "publishDate": "2026-10-31T10:00:00+00:00",
     "author": "Dreamlab Maklon Kosmetik",
     "categories": [
@@ -4708,7 +4708,7 @@ export const articlesMeta: ArticleMeta[] =
       "Dreamlab"
     ],
     "featuredImage": "/images/artikel-jasa-maklon-kosmetik-kapasitas-produksi/jasa-maklon-kosmetik-kapasitas-produksi-hero.jpg",
-    "excerpt": "Cari jasa maklon kosmetik untuk tambahan kapasitas produksi? Pelajari fasilitas, legalitas BPOM, dan solusi manufaktur bersama Dreamlab.",
+    "excerpt": "Panduan kapasitas produksi maklon kosmetik untuk brand yang butuh partner manufaktur tambahan, manajemen MOQ, dan skema dual-factory BPOM.",
     "readingMinutes": 10
   },
   {
@@ -5249,7 +5249,7 @@ export const articlesMeta: ArticleMeta[] =
   },
   {
     "slug": "/jasa-maklon-kosmetik-bekasi",
-    "title": "Jasa Maklon Kosmetik Bekasi: One Stop Partner Bangun Brand",
+    "title": "Maklon Kosmetik Bekasi: Solusi Produksi Brand Skincare & Parfum",
     "publishDate": "2026-09-07T00:00:00+00:00",
     "author": "Dreamlab Maklon Kosmetik",
     "categories": [
@@ -5263,8 +5263,8 @@ export const articlesMeta: ArticleMeta[] =
       "Brand Kosmetik"
     ],
     "featuredImage": "/images/maklon_kosmetik_bekasi_11zon.jpg",
-    "excerpt": "Jasa maklon kosmetik Bekasi untuk membangun brand dari custom formula, sample, branding, legalitas, produksi hingga free support digital marketing.",
-    "readingMinutes": 8
+    "excerpt": "Solusi maklon kosmetik Bekasi untuk brand skincare & parfum: konsultasi online, pengiriman sampel ke Bekasi, BPOM, Halal, dan distribusi.",
+    "readingMinutes": 9
   },
   {
     "slug": "/jasa-maklon-kosmetik-blitar",

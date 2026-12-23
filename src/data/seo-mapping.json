@@ -1084,8 +1084,9 @@
     "destination": "/maklon-parfum-dreamlab/",
     "permanent": true,
     "_metadata": {
-      "original_title": "Pabrik Maklon Parfum Expert di Jawa Timur Dreamlab -",
-      "original_h1": "Pabrik Maklon Parfum Expert di Jawa Timur Dreamlab"
+      "original_title": "Jasa Maklon Parfum Custom Formula & BPOM | Dreamlab",
+      "original_h1": "Jasa Maklon Parfum BPOM untuk Bangun Brand Anda | Dreamlab",
+      "target_keyword": "jasa maklon parfum"
     }
   },
   {
@@ -1788,6 +1789,56 @@
     "_metadata": {
       "original_title": "Maklon Kosmetik BPOM Bandar Lampung — Wujudkan Brand Skincare Impianmu",
       "original_h1": "Pabrik Kosmetik Bandar Lampung — Mulai Brand Skincare Sendiri Tanpa Ribet"
+    }
+  },
+  {
+    "source": "/produk/parfum",
+    "destination": "/produk/parfum/",
+    "permanent": true,
+    "_metadata": {
+      "original_title": "Katalog Produk Maklon Parfum: EDP, Extrait, EDT & Body Mist",
+      "original_h1": "Katalog Produk Parfum Maklon BPOM & Halal",
+      "target_keyword": "katalog produk maklon parfum"
+    }
+  },
+  {
+    "source": "/rekomendasi-maklon-parfum-terbaik",
+    "destination": "/rekomendasi-maklon-parfum-terbaik/",
+    "permanent": true,
+    "_metadata": {
+      "original_title": "Cara Memilih Maklon Parfum Terbaik & 5 Kriteria | Dreamlab",
+      "original_h1": "Cara Memilih Partner Maklon Parfum Terbaik untuk Brand Lokal",
+      "target_keyword": "cara memilih maklon parfum terbaik"
+    }
+  },
+  {
+    "source": "/jasa-maklon-kosmetik",
+    "destination": "/jasa-maklon-kosmetik/",
+    "permanent": true,
+    "_metadata": {
+      "original_title": "Jasa Maklon Kosmetik | Produksi BPOM, Halal & CPKB Grade A",
+      "original_h1": "Jasa Maklon Kosmetik One-Stop Solution untuk Brand Anda",
+      "target_keyword": "jasa maklon kosmetik"
+    }
+  },
+  {
+    "source": "/jasa-maklon-kosmetik-kapasitas-produksi",
+    "destination": "/jasa-maklon-kosmetik-kapasitas-produksi/",
+    "permanent": true,
+    "_metadata": {
+      "original_title": "Kapasitas Produksi Maklon Kosmetik & MOQ Partner | Dreamlab",
+      "original_h1": "Kapasitas Produksi Maklon Kosmetik untuk Partner Tambahan Brand",
+      "target_keyword": "kapasitas produksi maklon kosmetik"
+    }
+  },
+  {
+    "source": "/jasa-maklon-kosmetik-bekasi",
+    "destination": "/jasa-maklon-kosmetik-bekasi/",
+    "permanent": true,
+    "_metadata": {
+      "original_title": "Maklon Kosmetik Bekasi BPOM & Custom Formula | Dreamlab",
+      "original_h1": "Maklon Kosmetik Bekasi: Solusi Produksi Brand Skincare & Parfum",
+      "target_keyword": "maklon kosmetik bekasi"
     }
   }
 ]

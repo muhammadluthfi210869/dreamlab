@@ -243,12 +243,12 @@ export const jasaMaklonKosmetikMoneyPage: PilotPageData = {
   seoCluster: 'jasa_maklon_kosmetik',
   keywordTarget: 'jasa maklon kosmetik',
   publishedAt: '2026-07-13T00:00:00+07:00',
-  updatedAt: '2026-07-17T00:00:00+07:00',
-  lastUpdated: '17 Juli 2026',
+  updatedAt: '2026-12-23T10:00:00+07:00',
+  lastUpdated: '23 Desember 2026',
   readingTime: '11 menit baca',
   heroHeadline: 'Jasa Maklon Kosmetik One-Stop Solution untuk Brand Anda',
   subheadline:
-    'Dreamlab menyediakan jasa maklon kosmetik lengkap: formulasi custom, produksi CPKB Grade A, kemasan premium, dan pengurusan BPOM & Halal. 500+ brand telah mempercayakan produksi skincare, bodycare, haircare, parfum, dan baby care kepada kami sejak 2021.',
+    'Dreamlab menyediakan jasa maklon kosmetik lengkap: formulasi custom, produksi CPKB Grade A, kemasan premium, dan pengurusan BPOM & Halal. 1.000+ brand kerja sama dan 5.000+ formula produk telah dikembangkan untuk skincare, bodycare, haircare, parfum, dan baby care sejak 2021.',
   quickAnswers: [
     'Jasa maklon kosmetik Dreamlab melayani 8+ kategori: skincare, body care, hair care, parfum, baby care, decorative, foot care, dan PKRT.',
     'Sertifikasi lengkap: CPKB Grade A (nilai tertinggi), Halal MUI, dan terdaftar resmi di BPOM RI.',
@@ -286,7 +286,7 @@ export const jasaMaklonKosmetikMoneyPage: PilotPageData = {
     {
       title: 'Mengapa memilih jasa maklon kosmetik Dreamlab',
       body: [
-        'Jasa maklon kosmetik Dreamlab menawarkan solusi lengkap untuk brand kosmetik Anda, baik Anda seorang founder pemula yang baru ingin memiliki produk pertama, maupun pebisnis kosmetik yang ingin scale up produksi. Dengan fasilitas produksi bersertifikat CPKB Grade A (peringkat tertinggi dari BPOM), tim R&D profesional, serta pengalaman melayani 500+ brand sejak 2021, kami siap membantu mewujudkan produk kosmetik impian Anda.',
+        'Jasa maklon kosmetik Dreamlab menawarkan solusi lengkap untuk brand kosmetik Anda, baik Anda seorang founder pemula yang baru ingin memiliki produk pertama, maupun pebisnis kosmetik yang ingin scale up produksi. Dengan fasilitas produksi bersertifikat CPKB Grade A (peringkat tertinggi dari BPOM), tim R&D profesional, serta rekam jejak 1.000+ brand kerja sama dan 5.000+ formula produk sejak 2021, kami siap membantu mewujudkan produk kosmetik impian Anda.',
         'Apa yang membedakan jasa maklon kosmetik Dreamlab dari yang lain? Kami tidak hanya menerima pesanan produksi. Kami mendampingi Anda dari nol — mulai dari konsultasi konsep produk, pemilihan bahan aktif yang tepat dan sesuai budget, pengembangan formula oleh tim R&D, pengurusan legalitas BPOM dan Halal MUI, hingga produk jadi siap jual. Semua dalam satu atap, tanpa perlu koordinasi dengan belasan vendor berbeda.',
         'Kami memahami bahwa setiap brand memiliki DNA, target pasar, dan budget yang berbeda. Oleh karena itu, jasa maklon kosmetik kami dirancang fleksibel — tidak ada pendekatan one-size-fits-all. Dari skala kecil untuk brand pemula dengan MOQ 500 pcs, hingga produksi massal puluhan ribu pcs untuk brand besar yang sudah memiliki distribusi nasional.',
       ],
@@ -369,7 +369,7 @@ export const jasaMaklonKosmetikMoneyPage: PilotPageData = {
     },
     {
       question: 'Apa perbedaan jasa maklon kosmetik Dreamlab dengan maklon lainnya?',
-      answer: 'Perbedaan utama: (1) satu atap — dari konsep hingga legalitas, tidak perlu vendor terpisah, (2) CPKB Grade A — standar tertinggi produksi kosmetik, (3) tim R&D multi-kategori — bukan generalis, (4) MOQ fleksibel tanpa tekanan minimal order, (5) free konsultasi awal — analisis bisnis sebelum produksi, (6) 500+ brand telah menggunakan jasa kami.',
+      answer: 'Perbedaan utama: (1) satu atap — dari konsep hingga legalitas, tidak perlu vendor terpisah, (2) CPKB Grade A — standar tertinggi produksi kosmetik, (3) tim R&D multi-kategori — bukan generalis, (4) MOQ fleksibel tanpa tekanan minimal order, (5) free konsultasi awal — analisis bisnis sebelum produksi, (6) 1.000+ brand kerja sama dan 5.000+ formula produk telah dikembangkan.',
     },
     {
       question: 'Apakah Dreamlab melayani produksi untuk ekspor?',
@@ -433,6 +433,18 @@ export const jasaMaklonKosmetikMoneyPage: PilotPageData = {
       href: '/produk/parfum/',
       description: 'Layanan produksi parfum EDP, body mist, roll on dengan custom aroma.',
       intent: 'primary',
+    },
+    {
+      label: 'Kapasitas Produksi & Partner Tambahan',
+      href: '/jasa-maklon-kosmetik-kapasitas-produksi/',
+      description: 'Panduan kapasitas produksi maklon kosmetik dan MOQ untuk brand yang butuh pabrik tambahan.',
+      intent: 'secondary',
+    },
+    {
+      label: 'Maklon Kosmetik Bekasi',
+      href: '/jasa-maklon-kosmetik-bekasi/',
+      description: 'Layanan maklon kosmetik Bekasi & Jabodetabek dengan konsultasi daring dan pengiriman sampel.',
+      intent: 'secondary',
     },
     {
       label: 'Private Label Kosmetik',

@@ -102,7 +102,7 @@ export default function Footer() {
               {[
                 { name: isEn ? "Cosmetic Factory" : "Pabrik Kosmetik", link: "/produk/skincare/" },
                 { name: isEn ? "Perfume Factory" : "Pabrik Parfum", link: "/produk/parfum/" },
-                { name: isEn ? "Cosmetic Manufacturing Services" : "Jasa Maklon Kosmetik", link: "/jasa-maklon-kosmetik" },
+                { name: isEn ? "Cosmetic Manufacturing Services" : "Jasa Maklon Kosmetik", link: "/jasa-maklon-kosmetik/" },
                 { name: isEn ? "Private Label Cosmetics" : "Private Label", link: "/private-label-kosmetik" },
                 { name: isEn ? "Manufacturing Cost Estimate" : "Estimasi Biaya Maklon", link: "/estimasi-biaya-maklon-kosmetik" },
                 { name: "About Dreamlab", link: "/about-us" },

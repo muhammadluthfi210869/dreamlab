@@ -86,7 +86,7 @@ export default function Header() {
         { name: isEn ? "Baby Care Manufacturing" : "Maklon Baby Care", path: "/produk/babycare" },
         { name: isEn ? "Hair Care Manufacturing" : "Maklon Hair Care", path: "/produk/haircare" },
         { name: isEn ? "Color Cosmetics Manufacturing" : "Maklon Decorative", path: "/produk/decorative" },
-        { name: isEn ? "Fragrance Manufacturing" : "Maklon Parfum", path: "/produk/parfum" },
+        { name: isEn ? "Fragrance Manufacturing" : "Maklon Parfum", path: "/produk/parfum/" },
         { name: isEn ? "Foot Care Manufacturing" : "Maklon Foot Care", path: "/produk/footcare" },
       ]
     },

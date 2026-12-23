@@ -144,6 +144,18 @@ export default function ProductGrid({
             Pilih formulasi dasar terbaik yang siap kami sesuaikan bahan aktif,
             aroma, dan kemasannya untuk brand kosmetik Anda.
           </p>
+          {categorySlug === "parfum" && !subCategorySlug && (
+            <p className="mt-[12px] text-[14px] leading-[1.6] text-[#6B6762]">
+              Butuh panduan menyeluruh alur produksi, HPP, dan legalitas BPOM? Pelajari layanan{" "}
+              <Link
+                href="/maklon-parfum-dreamlab/"
+                className="font-semibold text-[#C86400] underline underline-offset-4 hover:text-[#212120]"
+              >
+                jasa maklon parfum one-stop Dreamlab
+              </Link>
+              .
+            </p>
+          )}
         </div>
 
         {/* Hair Concern Filter Pills */}
