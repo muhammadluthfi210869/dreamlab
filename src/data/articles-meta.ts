@@ -5194,6 +5194,23 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 8
   },
   {
+    "slug": "/maklon-body-scrub",
+    "title": "Maklon Body Scrub: Jenis, Formula, dan Ide Produk Brand Baru",
+    "publishDate": "2026-12-23T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "maklon body scrub",
+      "maklon lulur",
+      "jasa maklon body scrub"
+    ],
+    "featuredImage": "/images/artikel-maklon-body-scrub/Hero_maklon-body-scrub.webp",
+    "excerpt": "Mau punya brand body scrub sendiri? Pahami jenis scrub, butiran aman, komponen biaya, dan 5 ide produk. Formula eksklusif di Dreamlab, konsultasi gratis.",
+    "readingMinutes": 14
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
