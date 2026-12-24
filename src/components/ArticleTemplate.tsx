@@ -69,17 +69,23 @@ const ArticleTemplate: React.FC<ArticleTemplateProps> = ({ article, recentPosts 
 
   const tocHeadings = useMemo(() => {
     const matches = Array.from(
-      article.content.matchAll(/<h2\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/gi)
+      article.content.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi)
     );
     return matches
-      .map((m) => ({
-        id: m[1],
-        text: m[2]
+      .map((m) => {
+        const attrs = m[1] || '';
+        if (/data-toc-exclude\s*=\s*["']true["']/i.test(attrs)) return null;
+        const idMatch = /\bid\s*=\s*["']([^"']+)["']/i.exec(attrs);
+        const labelMatch = /\bdata-toc-label\s*=\s*["']([^"']+)["']/i.exec(attrs);
+        const rawText = (labelMatch ? labelMatch[1] : m[2])
           .replace(/<[^>]*>/g, '')
+          .replace(/&amp;/g, '&')
           .replace(/^\d+[\.\)]\s*/, '')
-          .trim(),
-      }))
-      .filter((h) => h.id && h.text);
+          .trim();
+        if (!idMatch?.[1] || !rawText) return null;
+        return { id: idMatch[1], text: rawText };
+      })
+      .filter((h): h is { id: string; text: string } => Boolean(h));
   }, [article.content]);
 
   const pageSchema = generatePageSchema({

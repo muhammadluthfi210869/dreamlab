@@ -265,15 +265,18 @@ function processHeadings(html: string): { html: string; headings: Heading[] } {
       const id = slugify(text);
       if (!id) return m;
 
-      // Exclude CTA headings and chart card headings from the TOC
+      // Exclude CTA headings, chart card headings, and explicitly excluded headings from the TOC
+      const isTocExcluded = /data-toc-exclude\s*=\s*["']true["']/i.test(attrs);
+      const tocLabelMatch = /data-toc-label\s*=\s*["']([^"']*)["']/i.exec(attrs);
+      const tocText = tocLabelMatch?.[1] ? decodeEntities(tocLabelMatch[1]).trim() : text;
       const isCtaHeading =
         /article-cta/i.test(attrs) ||
         /^(?:konsultasi|diskusikan|partner selanjutnya)/i.test(text.toLowerCase()) ||
         /yuk,\s*(?:mulai|konsultasi)/i.test(text.toLowerCase());
       const isChartHeading = /penjualan 5 brand/i.test(text.toLowerCase());
 
-      if (!isCtaHeading && !isChartHeading) {
-        headings.push({ level, id, text });
+      if (!isTocExcluded && !isCtaHeading && !isChartHeading && tocText) {
+        headings.push({ level, id, text: tocText });
       }
 
       const cls = level === 2 ? 'article-h2' : 'article-h3';
