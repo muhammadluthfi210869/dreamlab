@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   const pool = getMonitorPool();
   const res = await pool.query(
     `SELECT l.id, l.tracking_code, l.source, l.utm_source, l.utm_medium, l.utm_campaign,
-            l.page_url, l.referrer,
+            l.page_url, l.referrer, left(l.wa_message, 400) AS wa_message,
             COALESCE(NULLIF(cls.owner, ''), l.assigned_to, 'Unassigned') AS owner_name,
             COALESCE(cls.source_manual, NULL) AS source_manual,
             COALESCE(cls.stage, 'lead_masuk') AS stage
@@ -80,6 +80,7 @@ export async function GET(req: NextRequest) {
       utm_campaign: row.utm_campaign,
       page_url: row.page_url,
       referrer: row.referrer,
+      wa_message: row.wa_message,
     });
     const source = srcInfo.source;
     const stage = normalizeStage(row.stage);

@@ -100,7 +100,7 @@ export async function GET(req: NextRequest) {
     ),
     pool.query(`SELECT id, provider_ref, ad_campaign_name, source, campaign_key FROM campaign_map ORDER BY id DESC`),
     pool.query(
-      `SELECT l.id, l.tracking_code, l.source, l.utm_source, l.utm_medium, l.utm_campaign, l.page_url, l.referrer,
+      `SELECT l.id, l.tracking_code, l.source, l.utm_source, l.utm_medium, l.utm_campaign, l.page_url, l.referrer, left(l.wa_message, 400) AS wa_message,
               to_char(l.created_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') AS lead_date,
               COALESCE(cls.source_manual, NULL) AS source_manual,
               COALESCE(cls.stage, 'lead_masuk') AS stage,
@@ -173,6 +173,7 @@ export async function GET(req: NextRequest) {
       utm_campaign: row.utm_campaign,
       page_url: row.page_url,
       referrer: row.referrer,
+      wa_message: row.wa_message,
     });
     const src = srcInfo.source;
     const camp = (row.utm_campaign || '').trim() || '(Tanpa campaign)';

@@ -12,6 +12,7 @@ interface ProductGridProps {
   products: ProductVariantV2[];
   categorySlug: string;
   subCategorySlug?: string;
+  onProductConsult?: (product: ProductVariantV2) => void;
 }
 
 const getCardImage = (
@@ -33,6 +34,7 @@ export default function ProductGrid({
   products,
   categorySlug,
   subCategorySlug,
+  onProductConsult,
 }: ProductGridProps) {
   const [activeFilter, setActiveFilter] = useState<string>("Semua");
 
@@ -230,11 +232,20 @@ export default function ProductGrid({
                   className="pg-card-img object-cover object-center"
                 />
 
-                <Link
-                  href={productHref(product.slug)}
-                  aria-label={`${product.name} — Detail Produk`}
-                  className="absolute inset-0 z-10 rounded-[16px] sm:rounded-[22px]"
-                />
+                {onProductConsult ? (
+                  <button
+                    type="button"
+                    onClick={() => onProductConsult(product)}
+                    aria-label={`${product.name} — Konsultasi Produk`}
+                    className="absolute inset-0 z-10 rounded-[16px] sm:rounded-[22px] bg-transparent border-0 p-0 cursor-pointer"
+                  />
+                ) : (
+                  <Link
+                    href={productHref(product.slug)}
+                    aria-label={`${product.name} — Detail Produk`}
+                    className="absolute inset-0 z-10 rounded-[16px] sm:rounded-[22px]"
+                  />
+                )}
 
                 {/* Top-left Badges / Tags */}
                 <div className="absolute top-[10px] left-[10px] sm:top-[14px] sm:left-[14px] z-10 pointer-events-none flex flex-wrap items-center gap-1.5">
@@ -286,13 +297,23 @@ export default function ProductGrid({
                           </p>
                         )}
                         <div className="mt-1.5 flex items-center gap-3 pointer-events-auto relative z-30">
-                          <Link
-                            href={consultHref}
-                            rel="nofollow"
-                            className="text-[12px] font-semibold text-[#212120] underline underline-offset-2 hover:text-[#C86400]"
-                          >
-                            Konsultasi
-                          </Link>
+                          {onProductConsult ? (
+                            <button
+                              type="button"
+                              onClick={() => onProductConsult(product)}
+                              className="text-[12px] font-semibold text-[#212120] underline underline-offset-2 hover:text-[#C86400] bg-transparent border-0 p-0 cursor-pointer"
+                            >
+                              Konsultasi
+                            </button>
+                          ) : (
+                            <Link
+                              href={consultHref}
+                              rel="nofollow"
+                              className="text-[12px] font-semibold text-[#212120] underline underline-offset-2 hover:text-[#C86400]"
+                            >
+                              Konsultasi
+                            </Link>
+                          )}
                           <Link
                             href={productHref(product.slug)}
                             className="text-[12px] font-semibold text-[#C86400] hover:underline underline-offset-2"

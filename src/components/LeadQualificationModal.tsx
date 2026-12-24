@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { trackLeadEvent } from '@/lib/lead-analytics';
 import { fireConversion } from '@/lib/tracking';
+import { ATTRIBUTION_PARAMS } from '@/lib/lead-routing';
 import { InternationalPhoneInput } from '@/components/InternationalPhoneInput';
 import { validateAndNormalizePhone } from '@/lib/country-phone-data';
 import { CountryCode } from 'libphonenumber-js';
@@ -451,6 +452,16 @@ export function LeadQualificationModal({
       const thankYouParams = new URLSearchParams();
       thankYouParams.set('source', source || (channel === 'google-ads' ? 'google-ads' : 'metaads'));
       thankYouParams.set('category', defaultCategory);
+      const originPath = landingPage || window.location.pathname;
+      if (originPath) {
+        thankYouParams.set('from', originPath);
+      }
+      for (const key of ATTRIBUTION_PARAMS) {
+        const val = searchParams.get(key);
+        if (val && !thankYouParams.has(key)) {
+          thankYouParams.set(key, val);
+        }
+      }
       if (data.inquiryReference && !data.isDuplicate) {
         thankYouParams.set('inquiry', data.inquiryReference);
         thankYouParams.set('event_id', data.inquiryReference);

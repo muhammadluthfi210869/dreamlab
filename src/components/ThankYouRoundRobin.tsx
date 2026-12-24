@@ -22,6 +22,10 @@ type ThankYouRoundRobinProps = {
   ctaLabel?: string;
 };
 
+const GOOGLE_ADS_ID = "AW-10940853039";
+const GOOGLE_ADS_CONVERSION_SEND_TO = "AW-10940853039/hTv7CJOs-OwaEK_WgOEo";
+const REDIRECT_DELAY_MS = 1800;
+
 export function ThankYouRoundRobin({
   defaultSource,
   title,
@@ -43,19 +47,59 @@ export function ThankYouRoundRobin({
     const params = new URLSearchParams(window.location.search);
     const resolvedSource = params.get("source") || defaultSource;
     const inquiry = params.get("inquiry")?.trim() || undefined;
+    const eventId = params.get("event_id")?.trim() || inquiry;
 
     fireConversion(resolvedSource, inquiry);
 
-    const win = window as unknown as {
-      gtag?: (command: string, action: string, params: Record<string, unknown>) => void;
-    };
-    if (
-      normalizeLeadSource(resolvedSource) === "google-ads" &&
-      typeof win.gtag === "function"
-    ) {
-      win.gtag("event", "conversion", {
-        send_to: "AW-10940853039/hTv7CJOs-OwaEK_WgOEo",
+    if (normalizeLeadSource(resolvedSource) === "google-ads") {
+      const win = window as unknown as {
+        dataLayer?: unknown[];
+        gtag?: (...args: unknown[]) => void;
+      };
+      win.dataLayer = win.dataLayer || [];
+      if (typeof win.gtag !== "function") {
+        win.gtag = function () {
+          // eslint-disable-next-line prefer-rest-params
+          win.dataLayer?.push(arguments);
+        };
+      }
+      if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]') && !document.getElementById("gads-aw-script")) {
+        const s = document.createElement("script");
+        s.id = "gads-aw-script";
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`;
+        document.head.appendChild(s);
+        win.gtag("js", new Date());
+      }
+      win.gtag("config", GOOGLE_ADS_ID, {
+        linker: { domains: ["dreamlab.id"] },
       });
+
+      const dedupeKey = `dl_gads_conv_${eventId || "session"}`;
+      let alreadySent = false;
+      try {
+        alreadySent = typeof sessionStorage !== "undefined" && sessionStorage.getItem(dedupeKey) === "1";
+        if (!alreadySent && typeof sessionStorage !== "undefined") {
+          sessionStorage.setItem(dedupeKey, "1");
+        }
+      } catch {
+        /* ignore storage errors */
+      }
+
+      if (!alreadySent) {
+        win.gtag("event", "conversion", {
+          send_to: GOOGLE_ADS_CONVERSION_SEND_TO,
+          value: 1.0,
+          currency: "IDR",
+          ...(eventId ? { transaction_id: eventId } : {}),
+        });
+        win.gtag("event", "generate_lead", {
+          event_category: "lead",
+          event_label: resolvedSource,
+          ...(eventId ? { event_id: eventId } : {}),
+          value: 1,
+        });
+      }
     }
   }, [defaultSource]);
 
@@ -153,13 +197,13 @@ export function ThankYouRoundRobin({
     window.location.href = assignment.whatsappUrl;
   }, [assignment, navigated]);
 
-  // Auto-redirect setelah assignment siap (hanya sekali, timer 500ms)
+  // Auto-redirect setelah assignment siap (hanya sekali, beri jeda agar pixel & Google Ads conversion selesai terkirim)
   useEffect(() => {
     if (!assignment || !assignment.whatsappUrl || navigated) return;
 
     timerRef.current = setTimeout(() => {
       redirectToWhatsApp();
-    }, 500);
+    }, REDIRECT_DELAY_MS);
 
     return () => {
       if (timerRef.current) {

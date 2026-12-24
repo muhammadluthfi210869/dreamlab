@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
     const ownerFilterSql = isAdmin ? '' : `AND lower(COALESCE(assigned_to, '')) = lower($3)`;
     const sqlParams = isAdmin ? [startDate, endDate] : [startDate, endDate, user.name];
     const sql = `SELECT id, tracking_code, assigned_to, source, utm_source, utm_medium, utm_campaign,
-                  left(page_url, 200) AS page_url, left(referrer, 300) AS referrer, status,
+                  left(page_url, 200) AS page_url, left(referrer, 300) AS referrer, left(wa_message, 400) AS wa_message, status,
                   nama, hp, wa_profile_name, wa_phone, produk,
                   COALESCE(${formExpr}, FALSE) AS is_form_lead, COALESCE(${GHOST_SQL}, FALSE) AS is_ghost,
                   ${colExpr(cols, 'production_tier_name')}, ${colExpr(cols, 'requested_quantity_pcs')},
@@ -157,6 +157,7 @@ export async function GET(req: NextRequest) {
         utm_campaign: l.utm_campaign,
         page_url: l.page_url,
         referrer: l.referrer,
+        wa_message: l.wa_message,
       });
       const ref = referrerInfo(l.referrer, articleTitleOf);
       const campaignLabel =

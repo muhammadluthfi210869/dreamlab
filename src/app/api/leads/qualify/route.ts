@@ -7,6 +7,7 @@ import { syncLeadToKommo } from '@/lib/kommo-adapter';
 import { validateAndNormalizePhone } from '@/lib/country-phone-data';
 import { CountryCode } from 'libphonenumber-js';
 import { evaluateLeadQualification } from '@/lib/lead-qualification';
+import { getChannelLabel } from '@/lib/wa-message';
 import {
   sendMetaEvents,
   type MetaCapiEventInput,
@@ -560,13 +561,14 @@ export async function POST(req: NextRequest) {
       void runBackgroundTasks();
     }
 
-    // 10. Generate formatted WhatsApp message delivering lead details and budget to BD
+    // 10. Generate formatted WhatsApp message delivering lead details, channel attribution, and budget to BD
     const cleanSimNote =
       typeof simulationNote === 'string' && simulationNote.trim()
         ? simulationNote.trim()
         : null;
+    const channelLabel = getChannelLabel(effectiveSource || effectiveChannel);
     const waMessageText = [
-      'Halo Dreamlab, saya ingin konsultasi produksi maklon.',
+      `Hi Dreamlab, saya mengetahui dari ${channelLabel}. Saya ingin konsultasi produksi maklon.`,
       '',
       `Nama: ${fullName.trim()}`,
       `No. WhatsApp: ${cleanPhoneE164}`,

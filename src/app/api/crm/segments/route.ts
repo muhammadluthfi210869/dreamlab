@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
     pool.query(
       `SELECT l.id, l.tracking_code, COALESCE(NULLIF(l.nama, ''), l.wa_profile_name) AS name,
               COALESCE(NULLIF(l.whatsapp_phone_e164, ''), NULLIF(l.wa_phone, ''), l.hp) AS phone,
-              l.source, l.utm_source, l.utm_medium, l.utm_campaign, l.page_url, l.referrer,
+              l.source, l.utm_source, l.utm_medium, l.utm_campaign, l.page_url, l.referrer, left(l.wa_message, 400) AS wa_message,
               l.produk, cls.produk_manual, cls.brand, COALESCE(cls.stage, 'lead_masuk') AS stage,
               COALESCE(NULLIF(cls.owner, ''), l.assigned_to) AS sales_name,
               l.fu_status, l.confirmed_at, l.opt_out, l.created_at

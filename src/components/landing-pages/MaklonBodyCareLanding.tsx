@@ -23,10 +23,11 @@ const LogoScroll = dynamic(() => import("@/components/LogoScroll"), {
 
 export default function MaklonBodyCareLanding({ source }: { source: "google_ads" | "meta_ads" }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [extraWaText, setExtraWaText] = useState<string | undefined>(undefined);
 
   useMetaAdsCtaPixel(source === "meta_ads" ? "Maklon Body Care" : "");
 
-  const handleCta = (location: string) => {
+  const handleCta = (location: string, note?: string) => {
     const resolvedSource = source === "google_ads" ? "google-bodycare" : "meta-bodycare";
     const resolvedChannel = source === "google_ads" ? "google-ads" : "metaads";
     trackLeadEvent('consultation_cta_clicked', {
@@ -35,6 +36,7 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
       category: "Bodycare",
       location,
     });
+    setExtraWaText(note);
     setIsModalOpen(true);
   };
 
@@ -269,7 +271,13 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
           <section className="catalog section pb-0 mt-0" style={{paddingBottom: "64px"}}>
             <div className="wrap" style={{maxWidth: "1280px"}}>
               {bodycareData && filteredProducts.length > 0 && (
-                <ProductGrid products={filteredProducts} categorySlug={bodycareData.slug} />
+                <ProductGrid
+                  products={filteredProducts}
+                  categorySlug={bodycareData.slug}
+                  onProductConsult={(product) =>
+                    handleCta(`catalog-${product.slug}`, `Produk Diminati: ${product.name}`)
+                  }
+                />
               )}
               <div style={{ textAlign: "center", marginTop: "40px" }}>
                 <a className="btn" style={{background: "var(--dark)", color: "#fff"}} href="/produk/bodycare/">EXPLORE PRODUK LAINNYA &rarr;</a>
@@ -362,6 +370,7 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         defaultCategory="Bodycare"
+        extraWaText={extraWaText}
         source={source === "google_ads" ? "google-bodycare" : "meta-bodycare"}
         channel={source === "google_ads" ? "google-ads" : "metaads"}
         landingPage={source === "google_ads" ? "/google-ads/maklon-body-care/" : "/maklon-bodycare-ads/"}

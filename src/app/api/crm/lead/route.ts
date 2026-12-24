@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
   const baseSelect = `
     SELECT l.id, l.tracking_code, l.assigned_to, l.nama, l.wa_profile_name, l.name_source, l.name_original, l.name_updated_by, l.name_updated_at,
            l.hp, l.wa_phone, l.whatsapp_phone_e164,
-           l.produk, l.requested_quantity_pcs, l.source, l.utm_source, l.utm_medium, l.utm_campaign, l.page_url, l.referrer,
+           l.produk, l.requested_quantity_pcs, l.source, l.utm_source, l.utm_medium, l.utm_campaign, l.page_url, l.referrer, l.wa_message,
            l.created_at, l.confirmed_at,
            cls.stage, cls.produk_manual, cls.moq_manual, cls.note, cls.owner, cls.stage_changed_at,
            u_own.id AS owner_sales_id
@@ -126,6 +126,7 @@ export async function GET(req: NextRequest) {
     utm_campaign: leadRow.utm_campaign,
     page_url: leadRow.page_url,
     referrer: leadRow.referrer,
+    wa_message: leadRow.wa_message,
   });
   const warmMoq = getWarmStageMoq(normalizedStage);
   const numericMoq = leadRow.moq_manual ?? leadRow.requested_quantity_pcs ?? (warmMoq ? warmMoq.numeric : null);

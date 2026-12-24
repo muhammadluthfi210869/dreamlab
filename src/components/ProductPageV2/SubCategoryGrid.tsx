@@ -11,12 +11,14 @@ interface SubCategoryGridProps {
   subCategories: SubCategoryV2[];
   categorySlug: string;
   categoryName: string;
+  onSubCategoryClick?: (sub: SubCategoryV2) => void;
 }
 
 export default function SubCategoryGrid({
   subCategories,
   categorySlug,
   categoryName,
+  onSubCategoryClick,
 }: SubCategoryGridProps) {
   const getSubCardImage = (slug: string) => {
     const cardImageMap: Record<string, Record<string, string>> = {
@@ -147,11 +149,20 @@ export default function SubCategoryGrid({
                 className="sub-cat-img object-cover object-center"
               />
 
-              <Link
-                href={`/produk/${categorySlug}/${sub.slug}/`}
-                aria-label={`${sub.name} — LIHAT PRODUK`}
-                className="absolute inset-0 z-10 rounded-[16px] sm:rounded-[22px]"
-              />
+              {onSubCategoryClick ? (
+                <button
+                  type="button"
+                  onClick={() => onSubCategoryClick(sub)}
+                  aria-label={`${sub.name} — Konsultasi Produk`}
+                  className="absolute inset-0 z-10 rounded-[16px] sm:rounded-[22px] bg-transparent border-0 p-0 cursor-pointer"
+                />
+              ) : (
+                <Link
+                  href={`/produk/${categorySlug}/${sub.slug}/`}
+                  aria-label={`${sub.name} — LIHAT PRODUK`}
+                  className="absolute inset-0 z-10 rounded-[16px] sm:rounded-[22px]"
+                />
+              )}
 
               {/* Product count badge (top-left glass pill) */}
               <div className="absolute top-[10px] left-[10px] sm:top-[14px] sm:left-[14px] z-10 pointer-events-none">

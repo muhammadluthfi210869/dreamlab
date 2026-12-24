@@ -29,15 +29,17 @@ const premiumEase = [0.16, 1, 0.3, 1] as any;
 
 export default function MaklonHairCareAdsLP() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [extraWaText, setExtraWaText] = useState<string | undefined>(undefined);
   const haircareData = getProductDataV2("haircare");
 
-  const openQualification = (location: string) => {
+  const openQualification = (location: string, note?: string) => {
     trackLeadEvent("consultation_cta_clicked", {
       source: "google-haircare",
       channel: "google-ads",
       category: "Haircare",
       location,
     });
+    setExtraWaText(note);
     setIsModalOpen(true);
   };
 
@@ -198,7 +200,13 @@ export default function MaklonHairCareAdsLP() {
 
       {/* 2. SECTION 2: PRODUCT CATALOG / PRODUCT GRID */}
       {haircareData && haircareData.products && (
-        <ProductGrid products={haircareData.products} categorySlug={haircareData.slug} />
+        <ProductGrid
+          products={haircareData.products}
+          categorySlug={haircareData.slug}
+          onProductConsult={(product) =>
+            openQualification(`catalog-${product.slug}`, `Produk Diminati: ${product.name}`)
+          }
+        />
       )}
 
       {/* 2.5. SECTION 2.5: R&D DETAILS & MOQ SECTION */}
@@ -599,6 +607,7 @@ export default function MaklonHairCareAdsLP() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         defaultCategory="Haircare"
+        extraWaText={extraWaText}
         source="google-haircare"
         channel="google-ads"
         landingPage="/google-ads/maklon-hair-care/"

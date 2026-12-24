@@ -26,15 +26,17 @@ const skincareVivid = "#CFB185";
 
 export default function MaklonSkincareAdsLP() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [extraWaText, setExtraWaText] = useState<string | undefined>(undefined);
   const skincareData = getProductDataV2("skincare");
 
-  const openQualification = (location: string) => {
+  const openQualification = (location: string, note?: string) => {
     trackLeadEvent("consultation_cta_clicked", {
       source: "google-kosmetik",
       channel: "google-ads",
       category: "Skincare",
       location,
     });
+    setExtraWaText(note);
     setIsModalOpen(true);
   };
 
@@ -124,7 +126,10 @@ export default function MaklonSkincareAdsLP() {
         <SubCategoryGrid 
           subCategories={skincareData.subCategories} 
           categorySlug={skincareData.slug} 
-          categoryName={skincareData.name} 
+          categoryName={skincareData.name}
+          onSubCategoryClick={(sub) =>
+            openQualification(`catalog-${sub.slug}`, `Kategori Diminati: ${sub.name}`)
+          }
         />
       )}
 
@@ -559,6 +564,7 @@ export default function MaklonSkincareAdsLP() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         defaultCategory="Skincare"
+        extraWaText={extraWaText}
         source="google-kosmetik"
         channel="google-ads"
         landingPage="/google-ads/maklon-kosmetik/"

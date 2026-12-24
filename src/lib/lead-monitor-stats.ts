@@ -866,6 +866,7 @@ export function detectAdChannel(l: MonitorLead): AdChannel {
   const s = (l.source || '').toLowerCase();
   const ref = (l.referrer || '').toLowerCase();
   const page = (pagePath(l.page_url as string | null) || '').toLowerCase();
+  const msg = (l.wa_message || '').toLowerCase();
 
   // 1. Google Ads (Iklan Berbayar Google)
   if (
@@ -874,7 +875,9 @@ export function detectAdChannel(l: MonitorLead): AdChannel {
     s.includes('gads') ||
     page.includes('/google-ads') ||
     ref.includes('/google-ads') ||
-    ref.includes('gclid')
+    ref.includes('gclid') ||
+    msg.includes('google ads') ||
+    msg.includes('iklan google')
   ) {
     return 'google_ads';
   }
@@ -884,7 +887,8 @@ export function detectAdChannel(l: MonitorLead): AdChannel {
     s === 'google-organic' ||
     s === 'google' ||
     ref.includes('google.com') ||
-    ref.includes('google.co.id')
+    ref.includes('google.co.id') ||
+    (msg.includes('dari google') && !msg.includes('google ads'))
   ) {
     return 'google_organic';
   }
@@ -899,7 +903,9 @@ export function detectAdChannel(l: MonitorLead): AdChannel {
     page.includes('/ads/maklon-skincare') ||
     page.includes('/ads/maklon-parfum') ||
     page.includes('/ads/maklon-hair-care') ||
-    page.includes('/ads/thankyou/metaads')
+    page.includes('/ads/thankyou/metaads') ||
+    msg.includes('meta ads') ||
+    msg.includes('iklan meta')
   ) {
     return 'meta_ads';
   }
@@ -915,7 +921,8 @@ export function detectAdChannel(l: MonitorLead): AdChannel {
     ref.includes('tiktok.com') ||
     ref.includes('facebook.com') ||
     ref.includes('youtube.com') ||
-    ref.includes('contact-medsos')
+    ref.includes('contact-medsos') ||
+    msg.includes('dari media sosial')
   ) {
     return 'social_media';
   }

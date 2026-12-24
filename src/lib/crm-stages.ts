@@ -123,6 +123,7 @@ export function normalizeCrmSource(input: {
   utm_campaign?: string | null;
   page_url?: string | null;
   referrer?: string | null;
+  wa_message?: string | null;
 }): { source: CrmSource; detectionMethod: string } {
   const rawSource = (input.source || '').trim();
   if ((CRM_SOURCES as readonly string[]).includes(rawSource)) {
@@ -133,6 +134,7 @@ export function normalizeCrmSource(input: {
   const utmMed = (input.utm_medium || '').toLowerCase();
   const page = (input.page_url || '').toLowerCase();
   const ref = (input.referrer || '').toLowerCase();
+  const waMsg = (input.wa_message || '').toLowerCase();
 
   if (
     lowSrc.includes('google-ads') ||
@@ -142,7 +144,9 @@ export function normalizeCrmSource(input: {
     page.includes('/google-ads') ||
     page.includes('/thankyou/google') ||
     page.includes('gclid=') ||
-    ref.includes('/google-ads')
+    ref.includes('/google-ads') ||
+    waMsg.includes('google ads') ||
+    waMsg.includes('iklan google')
   ) {
     const how = page.includes('gclid=')
       ? 'Parameter gclid pada URL'
@@ -150,7 +154,9 @@ export function normalizeCrmSource(input: {
         ? `UTM (${input.utm_source}/${input.utm_medium || '-'})`
         : page.includes('/google-ads') || ref.includes('/google-ads')
           ? 'Landing path /google-ads/*'
-          : 'Tag source Google Ads';
+          : waMsg.includes('google ads') || waMsg.includes('iklan google')
+            ? 'Pesan WhatsApp (Google Ads)'
+            : 'Tag source Google Ads';
     return { source: 'Google Ads', detectionMethod: how };
   }
 
@@ -165,18 +171,22 @@ export function normalizeCrmSource(input: {
     page.includes('/metaads') ||
     page.includes('/ads/') ||
     ref.includes('/metaads') ||
-    ref.includes('/ads/')
+    ref.includes('/ads/') ||
+    waMsg.includes('meta ads') ||
+    waMsg.includes('iklan meta')
   ) {
     const how =
       utmSrc
         ? `UTM (${input.utm_source}/${input.utm_medium || '-'})`
         : page.includes('/metaads') || ref.includes('/metaads')
           ? 'Landing path /metaads/*'
-          : 'Tag source Meta Ads';
+          : waMsg.includes('meta ads') || waMsg.includes('iklan meta')
+            ? 'Pesan WhatsApp (Meta Ads)'
+            : 'Tag source Meta Ads';
     return { source: 'Meta Ads', detectionMethod: how };
   }
 
-  if (lowSrc.includes('tiktok') || utmSrc.includes('tiktok') || ref.includes('tiktok.com')) {
+  if (lowSrc.includes('tiktok') || utmSrc.includes('tiktok') || ref.includes('tiktok.com') || waMsg.includes('dari tiktok')) {
     return { source: 'TikTok', detectionMethod: ref.includes('tiktok.com') ? 'Referrer tiktok.com' : 'UTM / Source TikTok' };
   }
 
@@ -186,7 +196,9 @@ export function normalizeCrmSource(input: {
     utmSrc.includes('instagram') ||
     ref.includes('instagram.com') ||
     page.includes('/contact-medsos') ||
-    ref.includes('/contact-medsos')
+    ref.includes('/contact-medsos') ||
+    waMsg.includes('dari media sosial') ||
+    waMsg.includes('dari instagram')
   ) {
     return {
       source: 'Instagram',
@@ -194,12 +206,18 @@ export function normalizeCrmSource(input: {
         ? 'Referrer l.instagram.com'
         : page.includes('/contact-medsos') || ref.includes('/contact-medsos')
           ? 'Halaman bio /contact-medsos'
-          : 'Tag source Instagram',
+          : waMsg.includes('dari media sosial') || waMsg.includes('dari instagram')
+            ? 'Pesan WhatsApp (Media Sosial)'
+            : 'Tag source Instagram',
     };
   }
 
   if (lowSrc.includes('referral') || utmMed === 'referral') {
     return { source: 'Referral', detectionMethod: 'Referrer eksternal / rujukan' };
+  }
+
+  if (waMsg.includes('dari google')) {
+    return { source: 'Website/SEO', detectionMethod: 'Pesan WhatsApp (Google Organik)' };
   }
 
   if (lowSrc.includes('wa') || lowSrc.includes('whatsapp') || lowSrc === 'direct_wa' || (!page && !ref && !rawSource)) {
