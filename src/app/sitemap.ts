@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about-us',
     '/about-us/alur-maklon',
     '/services',
+    '/jasa-maklon-hampers-ramadan',
     '/contact-us',
     '/our-client',
     '/career',
