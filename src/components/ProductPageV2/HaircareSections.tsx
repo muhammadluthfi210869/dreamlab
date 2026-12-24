@@ -32,8 +32,8 @@ interface MarqueeItem {
 }
 
 const MARQUEE_ITEMS: MarqueeItem[] = [
-  { title: "1000+", subtitle: "Brand telah dipercayakan" },
-  { title: "2000+", subtitle: "Formula dikembangkan" },
+  { title: "1.000+", subtitle: "Brand kerja sama" },
+  { title: "5.000+", subtitle: "Formula produk" },
   { title: "MOQ Fleksibel", subtitle: "Menyesuaikan kebutuhan brand" },
   { title: "2–3 bulan", subtitle: "Estimasi waktu produksi" },
   {
@@ -489,6 +489,7 @@ export interface MarqueeIngredientCardItem {
   image: string;
   mirror?: boolean;
   star?: boolean;
+  fullBleed?: boolean;
 }
 
 export function HaircareActiveIngredientsSlider({
@@ -526,11 +527,11 @@ export function HaircareActiveIngredientsSlider({
     >
       <Image
         src={item.image}
-        alt={isDuplicate ? "" : `${item.name} - Bahan Aktif Maklon Hair Care Dreamlab`}
+        alt={isDuplicate ? "" : `${item.name} - Bahan Aktif Maklon ${categoryLabel} Dreamlab`}
         fill
         loading="eager"
         sizes="290px"
-        className="hc-ing-img object-cover object-center"
+        className={`${item.fullBleed ? "hc-ing-img-full" : "hc-ing-img"} object-cover object-center`}
       />
 
       {item.star && (
@@ -624,13 +625,24 @@ export function HaircareActiveIngredientsSlider({
           transform-origin: center;
           transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .hc-ing-img-full {
+          transform: scaleX(var(--fx, 1)) scale(1);
+          transform-origin: center;
+          transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
         @media (hover: hover) {
           .hc-ing-card:hover .hc-ing-img {
             transform: scaleX(var(--fx, 1)) scale(1.52);
           }
+          .hc-ing-card:hover .hc-ing-img-full {
+            transform: scaleX(var(--fx, 1)) scale(1.06);
+          }
         }
         .hc-ing-card:focus-within .hc-ing-img {
           transform: scaleX(var(--fx, 1)) scale(1.52);
+        }
+        .hc-ing-card:focus-within .hc-ing-img-full {
+          transform: scaleX(var(--fx, 1)) scale(1.06);
         }
         .hc-ing-desc {
           display: grid;
@@ -679,6 +691,7 @@ export function HaircareActiveIngredientsSlider({
             transition: none !important;
           }
           .hc-ing-img,
+          .hc-ing-img-full,
           .hc-ing-desc {
             transition: none !important;
           }
@@ -785,9 +798,11 @@ export interface BusinessPackageItem {
 export function HaircareBusinessPackages({
   categoryLabel = "Hair Care",
   packages = BUSINESS_PACKAGES,
+  sourcePrefix = "haircare",
 }: {
   categoryLabel?: string;
   packages?: BusinessPackageItem[];
+  sourcePrefix?: string;
 } = {}) {
   return (
     <section className="py-[72px] lg:py-[104px] bg-[#FAF8F5]">
@@ -943,7 +958,7 @@ export function HaircareBusinessPackages({
                 </div>
 
                 <Link
-                  href={`/thankyou/google/?source=haircare-paket&package=${encodeURIComponent(pkg.name)}`}
+                  href={`/thankyou/google/?source=${sourcePrefix}-paket&package=${encodeURIComponent(pkg.name)}`}
                   rel="nofollow"
                   className={`hc-pkg-btn w-full rounded-full py-3.5 px-5 text-[13px] font-semibold transition-colors inline-flex items-center justify-center gap-2 ${pkg.featured
                     ? "bg-[#F39200] text-[#212120] hover:bg-[#C86400] hover:text-white"

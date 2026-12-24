@@ -153,7 +153,7 @@ export default function AuthoritySection({ data, content }: AuthoritySectionProp
               <div className="col-span-5 bg-brand-orange rounded-[24px] p-5 flex flex-col justify-center items-center text-center shadow-xl text-white">
                 <span className="text-3xl md:text-4xl font-extrabold font-onest text-white leading-none tracking-tight">World Class</span>
                 <span className="text-[10px] md:text-xs font-extrabold uppercase tracking-wider leading-tight">Innovation</span>
-                <p className="text-[9px] text-white/70 mt-2 leading-tight">{content?.innovationText || "500+ formulasi untuk brand di 15+ negara"}</p>
+                <p className="text-[9px] text-white/70 mt-2 leading-tight">{content?.innovationText || "5.000+ formula produk untuk brand di 15+ negara"}</p>
               </div>
 
               {/* Bottom Right: Secondary Collage Image (Formulation / Apoteker) */}

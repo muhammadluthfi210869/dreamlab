@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import { getSEOData } from '@/lib/seo-service';
 import { cleanWordPressHtml } from '@/lib/clean-html';
 import { getArticleOverride } from '@/lib/article-overrides';
@@ -12,10 +11,14 @@ import { getMaklonPage } from '@/data/maklon-pages';
 import { getMaklonFAQ } from '@/data/maklon-faq';
 import { getMetaKeywords } from '@/data/keywords';
 import { resolveSiteImageUrl } from '@/lib/asset-paths';
+import { isNoindexOnlyPath } from '@/lib/seo-url-policy';
 import path from 'path';
 import Link from 'next/link';
 import seoMappingData from '@/data/seo-mapping.json';
 import WaRoundRobinButton from "@/components/WaRoundRobinButton";
+import ArticleTemplate from '@/components/ArticleTemplate';
+import JsonLd from '@/components/JsonLd';
+import RelatedLinks from '@/components/RelatedLinks';
 
 interface SeoMappingEntry {
   source: string;
@@ -52,12 +55,6 @@ async function validateSlugOrReject(pathStr: string): Promise<void> {
 
   notFound();
 }
-
-const ArticleTemplate = dynamic(() => import('@/components/ArticleTemplate'), {
-  loading: () => <div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-orange"></div></div>
-});
-const JsonLd = dynamic(() => import('@/components/JsonLd'));
-const RelatedLinks = dynamic(() => import('@/components/RelatedLinks'));
 
 let articlesCache: Article[] | null = null;
 
@@ -138,7 +135,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const hasFaqs = seoData?.faq_json && seoData.faq_json.length > 1;
   const isThinProgrammatic = !isArticle && !isRichMaklon && !hasDataTable && !hasFaqs;
 
-  const robots = isThinProgrammatic
+  const robots = (isThinProgrammatic || isNoindexOnlyPath(pathStr))
     ? 'noindex, follow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
@@ -203,9 +200,9 @@ export default async function DynamicPage({ params }: PageProps) {
       .map(({ slug, title, featuredImage, publishDate }) => ({ slug, title, featuredImage, publishDate }));
     const allArticlesLight = articlesList.map(({ slug, title, categories }) => ({ slug, title, categories }));
     return (
-      <main className="min-h-screen">
+      <div className="min-h-screen">
         <ArticleTemplate article={cleanedArticle} recentPosts={recentPosts} allArticles={allArticlesLight} faqs={articleFaqs} />
-      </main>
+      </div>
     );
   }
 
@@ -236,7 +233,7 @@ export default async function DynamicPage({ params }: PageProps) {
   });
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* Dynamic Schema Markup (Programmatic SEO) */}
       <JsonLd data={pageSchema} />
 
@@ -428,7 +425,7 @@ export default async function DynamicPage({ params }: PageProps) {
           </aside>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

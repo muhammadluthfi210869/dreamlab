@@ -179,18 +179,18 @@ export default function DeodorantMetaAdsLP() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 items-center">
             <div className="flex flex-col items-center justify-center md:border-r border-neutral-200 py-3 text-center">
               <span className="text-[44px] md:text-[56px] font-black text-[#FF8A00] leading-none mb-2 font-display">
-                500++
+                1.000+
               </span>
               <span className="text-xs md:text-sm font-extrabold text-brand-black uppercase tracking-widest text-center">
-                DIPERCAYA 500++ BRAND
+                DIPERCAYA 1.000+ BRAND
               </span>
             </div>
             <div className="flex flex-col items-center justify-center py-3 text-center">
               <span className="text-[44px] md:text-[56px] font-black text-[#2F6BFF] leading-none mb-2 font-display">
-                1000++
+                5.000+
               </span>
               <span className="text-xs md:text-sm font-extrabold text-brand-black uppercase tracking-widest text-center">
-                1000++ PRODUK TELAH DIKEMBANGKAN
+                5.000+ FORMULA PRODUK DIKEMBANGKAN
               </span>
             </div>
           </div>

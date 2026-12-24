@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       <PageSchema
         url="https://dreamlab.id/about-us/"
         title="Tentang Dreamlab | Jasa Maklon Skincare & Parfum BPOM"
@@ -39,6 +39,6 @@ export default function AboutPage() {
         ]}
       />
       <CompanyProfileWrapper />
-    </main>
+    </div>
   );
 }

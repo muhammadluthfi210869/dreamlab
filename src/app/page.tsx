@@ -6,58 +6,19 @@ import Link from "next/link";
 import { getSEOData } from "@/lib/seo-service";
 import { getMetaKeywords } from "@/data/keywords";
 import { buildAlternates } from "@/lib/seo-lang";
-import dynamic from "next/dynamic";
 import { resolveArticleImageSrc } from "@/lib/asset-paths";
 import PremiumHero from "@/components/PremiumHero";
-
-const LogoScroll = dynamic(() => import("@/components/LogoScroll"), { 
-  ssr: true,
-  loading: () => <div className="py-20 bg-[#FAF9F6]" />
-});
-const ProductTrustBar = dynamic(() => import("@/components/ProductPageV2/ProductTrustBar"), { 
-  ssr: true,
-  loading: () => <div className="py-6 bg-[#D97200]" />
-});
-const AdvantagesGrid = dynamic(() => import("@/components/AdvantagesGrid"), { 
-  ssr: true,
-  loading: () => <div className="py-20 bg-gray-50" />
-});
-const OurCertification = dynamic(() => import("@/components/OurCertification"), { 
-  ssr: true,
-  loading: () => <div className="py-20 bg-white" />
-});
-const FactoryFacilityMarquee = dynamic(() => import("@/components/FactoryFacilityMarquee"), {
-  ssr: true,
-  loading: () => <div className="py-20 bg-[#E9F2FC]" />
-});
-const KatalogProduk = dynamic(() => import("@/components/KatalogProduk"), { 
-  ssr: true,
-  loading: () => <div className="py-16 bg-white" />
-});
-const BrandShowcaseSection = dynamic(() => import("@/components/BrandShowcaseSection"), { 
-  ssr: true,
-  loading: () => <div className="py-20 bg-white" />
-});
-const Testimonials = dynamic(() => import("@/components/Testimonials"), { 
-  ssr: true,
-  loading: () => <div className="py-16 bg-gray-50" />
-});
-const FaqHome = dynamic(() => import("@/components/FaqHome"), { 
-  ssr: true,
-  loading: () => <div className="py-20 bg-white" />
-});
-const CtaSection = dynamic(() => import("@/components/CtaSection"), { 
-  ssr: true,
-  loading: () => <div className="py-16 bg-brand-orange" />
-});
-const MediaCoverage = dynamic(() => import("@/components/MediaCoverage"), { 
-  ssr: true,
-  loading: () => <div className="py-16 bg-white" />
-});
-const BlogSection = dynamic(() => import("@/components/BlogSection"), { 
-  ssr: true,
-  loading: () => <div className="py-16 bg-gray-50" />
-});
+import LogoScroll from "@/components/LogoScroll";
+import ProductTrustBar from "@/components/ProductPageV2/ProductTrustBar";
+import AdvantagesGrid from "@/components/AdvantagesGrid";
+import OurCertification from "@/components/OurCertification";
+import FactoryFacilityMarquee from "@/components/FactoryFacilityMarquee";
+import KatalogProduk from "@/components/KatalogProduk";
+import BrandShowcaseSection from "@/components/BrandShowcaseSection";
+import FaqHome from "@/components/FaqHome";
+import CtaSection from "@/components/CtaSection";
+import MediaCoverage from "@/components/MediaCoverage";
+import BlogSection from "@/components/BlogSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoData = await getSEOData("/");
@@ -104,7 +65,7 @@ export default function Home() {
     }));
 
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       {/* 1. HERO SECTION (Plek Ketiplek Content) */}
       <PremiumHero 
         smallTitle={hero.smallTitle}
@@ -192,6 +153,6 @@ export default function Home() {
         title={blog.title}
         posts={spotlightPosts.length > 0 ? spotlightPosts : blog.posts}
       />
-    </main>
+    </div>
   );
 }

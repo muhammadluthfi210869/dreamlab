@@ -193,8 +193,8 @@ export default function KatalogFloatingCarousel({
                 alt={item.alt}
                 title={item.title}
                 fill
-                loading={index < 2 ? "eager" : "lazy"}
-                priority={index < 2}
+                loading={index === 0 ? "eager" : "lazy"}
+                priority={false}
                 sizes="(max-width:640px) 78vw, (max-width:1024px) 43vw, 300px"
                 className="katalog-card-img object-cover object-center"
               />

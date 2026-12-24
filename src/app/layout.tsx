@@ -15,12 +15,14 @@ const viga = Viga({
   subsets: ["latin"],
   variable: "--font-viga",
   weight: ["400"],
+  display: "swap",
 });
 
 const onest = Onest({
   subsets: ["latin"],
   variable: "--font-onest",
   weight: ["400", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {

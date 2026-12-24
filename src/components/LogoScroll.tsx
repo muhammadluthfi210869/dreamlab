@@ -76,7 +76,7 @@ export default function LogoScroll({ logos, headline = "DIPERCAYA OLEH 1000+ BRA
                   fill
                   className="object-contain"
                   sizes="(max-width: 640px) 160px, (max-width: 768px) 208px, 256px"
-                  priority={idx < 6}
+                  loading="lazy"
                 />
               </div>
             ))}

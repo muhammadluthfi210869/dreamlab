@@ -217,7 +217,7 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
         }
       `}} />
       <div className="bodycare-lp">
-        <main>
+        <div>
           <section className="hero">
             <Image className="hero-bg" src="/new asset/landing page/skincare.webp" alt="Koleksi produk body care untuk pengembangan brand" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
             <div className="hero-shade"></div>
@@ -241,12 +241,12 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
           <section className="metrics">
             <div className="metric-card">
               <div className="stat">
-                <div className="number">500++</div>
+                <div className="number">1.000+</div>
                 <div className="label">BRAND TELAH BEKERJA SAMA</div>
               </div>
               <div className="stat divider">
-                <div className="number">1000+</div>
-                <div className="label">PRODUK TELAH DIKEMBANGKAN</div>
+                <div className="number">5.000+</div>
+                <div className="label">FORMULA PRODUK DIKEMBANGKAN</div>
               </div>
             </div>
             <div className="wrap">
@@ -352,7 +352,7 @@ export default function MaklonBodyCareLanding({ source }: { source: "google_ads"
               KONSULTASI BRAND ANDA &rarr;
             </button>
           </section>
-        </main>
+        </div>
         
         <FloatingWhatsAppCTA onClick={() => handleCta("floating-whatsapp")} />
       </div>

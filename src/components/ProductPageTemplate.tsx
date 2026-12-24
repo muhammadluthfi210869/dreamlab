@@ -29,7 +29,7 @@ interface ProductPageTemplateProps {
 
 export default function ProductPageTemplate({ data }: ProductPageTemplateProps) {
   return (
-    <main className="bg-brand-white min-h-screen">
+    <div className="bg-brand-white min-h-screen">
       {/* 1. Hero Section */}
       <StandardProductHero 
         title={data.title}
@@ -95,6 +95,6 @@ export default function ProductPageTemplate({ data }: ProductPageTemplateProps) 
       <ProductFAQ category={data.title} faqs={data.faqs} />
 
       <FloatingWhatsApp />
-    </main>
+    </div>
   );
 }

@@ -151,7 +151,7 @@ export default function PilotPageRenderer({ page }: PilotPageRendererProps) {
   ].filter(Boolean) as Array<{ id: string; label: string }>;
 
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff8ef_100%)] text-[#1f1f1d]">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff8ef_100%)] text-[#1f1f1d]">
       <PilotAttribution page={ctx} />
       <JsonLd data={schema as never} />
 
@@ -362,6 +362,6 @@ export default function PilotPageRenderer({ page }: PilotPageRendererProps) {
         formHref="#brief-form"
         primaryHref="/thankyou/google/"
       />
-    </main>
+    </div>
   );
 }

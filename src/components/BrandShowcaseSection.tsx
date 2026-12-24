@@ -16,6 +16,8 @@ interface BrandShowcaseSectionProps {
     primaryCta?: string;
     secondaryCta?: string;
     secondaryHref?: string;
+    brandsLabel?: string;
+    formulasLabel?: string;
   };
 }
 
@@ -34,14 +36,15 @@ function usePrefersReducedMotion(): boolean {
 
 function AnimatedStatCounter({
   target,
-  suffix = '++',
+  suffix = '+',
   reducedMotion,
 }: {
   target: number;
   suffix?: string;
   reducedMotion: boolean;
 }) {
-  const [val, setVal] = useState<number>(reducedMotion ? target : 0);
+  // Render final value in SSR/initial HTML so crawlers and users never see "0++"
+  const [val, setVal] = useState<number>(target);
   const elRef = useRef<HTMLSpanElement | null>(null);
   const hasAnimated = useRef(false);
 
@@ -59,7 +62,8 @@ function AnimatedStatCounter({
         if (entries[0]?.isIntersecting && !hasAnimated.current) {
           hasAnimated.current = true;
           observer.disconnect();
-          const duration = 1100;
+          const startValue = Math.round(target * 0.85);
+          const duration = 700;
           const start = performance.now();
 
           const step = (now: number) => {
@@ -67,7 +71,7 @@ function AnimatedStatCounter({
             const progress = Math.min(1, elapsed / duration);
             // Smooth ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
-            setVal(Math.round(eased * target));
+            setVal(Math.round(startValue + eased * (target - startValue)));
             if (progress < 1) {
               requestAnimationFrame(step);
             } else {
@@ -85,7 +89,7 @@ function AnimatedStatCounter({
   }, [target, reducedMotion]);
 
   return (
-    <span ref={elRef} className="tabular-nums">
+    <span ref={elRef} className="inline-block min-w-[6ch] tabular-nums">
       {val.toLocaleString('id-ID')}
       {suffix}
     </span>
@@ -362,29 +366,29 @@ export default function BrandShowcaseSection({ content }: BrandShowcaseSectionPr
                   : 'opacity 600ms ease-out 200ms, transform 600ms ease-out 200ms',
               }}
             >
-              {/* Stat Card 1: 1.000++ Brand Terpercaya */}
+              {/* Stat Card 1: 1.000+ Brand Kerja Sama */}
               <div className="group flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(10,37,88,0.05)] transition-all duration-200 ease-out hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(10,37,88,0.09)]">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#F39200] transition-transform duration-200 ease-out group-hover:scale-105">
                   <Users className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-extrabold text-[#0A2558] leading-tight">
-                    <AnimatedStatCounter target={1000} suffix="++" reducedMotion={reducedMotion} />
+                  <div className="text-xl font-extrabold text-[#0A2558] leading-tight" aria-label={`1.000+ ${content?.brandsLabel || 'Brand Kerja Sama'}`}>
+                    <AnimatedStatCounter target={1000} suffix="+" reducedMotion={reducedMotion} />
                   </div>
-                  <div className="text-[11px] font-semibold text-slate-600">Brand Terpercaya</div>
+                  <div className="text-[11px] font-semibold text-slate-600">{content?.brandsLabel || 'Brand Kerja Sama'}</div>
                 </div>
               </div>
 
-              {/* Stat Card 2: 2.000++ Formula Terkembangkan */}
+              {/* Stat Card 2: 5.000+ Formula Produk */}
               <div className="group flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(10,37,88,0.05)] transition-all duration-200 ease-out hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(10,37,88,0.09)]">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#F39200] transition-transform duration-200 ease-out group-hover:scale-105">
                   <FlaskConical className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-xl font-extrabold text-[#0A2558] leading-tight">
-                    <AnimatedStatCounter target={2000} suffix="++" reducedMotion={reducedMotion} />
+                  <div className="text-xl font-extrabold text-[#0A2558] leading-tight" aria-label={`5.000+ ${content?.formulasLabel || 'Formula Produk'}`}>
+                    <AnimatedStatCounter target={5000} suffix="+" reducedMotion={reducedMotion} />
                   </div>
-                  <div className="text-[11px] font-semibold text-slate-600">Formula Terkembangkan</div>
+                  <div className="text-[11px] font-semibold text-slate-600">{content?.formulasLabel || 'Formula Produk'}</div>
                 </div>
               </div>
             </div>

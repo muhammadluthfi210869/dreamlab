@@ -135,13 +135,15 @@ export const trustBarContentEn = [
 export const brandShowcaseContentEn = {
   productsDevelopedLabel: "Products Developed",
   certifiedFacility: "CPKB Grade A certified production facility",
-  innovationText: "2000+ formulations for brands in 15+ countries",
+  innovationText: "5,000+ product formulas for brands in 15+ countries",
   eyebrow: "Dreamlab #CHAMPION OF FORMULAS",
   title: <>Create Your Brand <span className="text-brand-orange text-glow">with Dreamlab</span></>,
   description: <>Dreamlab is a cosmetic manufacturing company with complete end-to-end services. We offer <strong className="text-brand-black">One Stop Manufacturing Service</strong>, from consultation, formula creation, packaging design, production, to BPOM and Halal permit handling.</>,
   primaryCta: "FREE CONSULTATION (WA)",
   secondaryCta: "LEARN THE MANUFACTURING FLOW",
   secondaryHref: "/en/services/",
+  brandsLabel: "Partner Brands",
+  formulasLabel: "Product Formulas",
 };
 
 export const advantagesContentEn = {
@@ -270,7 +272,7 @@ export const aboutSectionContentEn = {
     eyebrow: "Authority & Certification",
     productsDevelopedLabel: "Products Developed",
     certifiedFacility: "CPKB Grade A certified production facility",
-    innovationText: "2000+ formulations for brands in 15+ countries",
+    innovationText: "5,000+ product formulas for brands in 15+ countries",
   },
   afterSales: {
     eyebrow: "[ PREMIUM SERVICES ]",
@@ -440,7 +442,7 @@ export const faqHomeContentEn = {
 export const clientContentEn = {
   eyebrow: "Trusted Partners",
   title: <>Build Your Cosmetic Brand with a <br className="hidden md:inline" /><span className="text-brand-orange font-bold italic">Trusted Partner</span></>,
-  description: "More than 5,000 brands have chosen Dreamlab as their main cosmetic manufacturer. Your satisfaction is our top priority. Dreamlab is committed to delivering quality products, as well as professional and satisfying after-sales service.",
+  description: "More than 1,000+ brands have chosen Dreamlab as their main cosmetic manufacturer. Your satisfaction is our top priority. Dreamlab is committed to delivering quality products, as well as professional and satisfying after-sales service.",
   logos: clientLogos,
 };
 

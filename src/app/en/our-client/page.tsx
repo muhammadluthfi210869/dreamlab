@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function EnOurClientPage() {
   return (
-    <main className="min-h-screen bg-brand-white pt-20 md:pt-28">
+    <div className="min-h-screen bg-brand-white pt-20 md:pt-28">
       <PageSchema
         url="https://dreamlab.id/en/our-client/"
         title="Dreamlab Clients | 1000+ Brands Trust Our Production"
@@ -43,6 +43,6 @@ export default function EnOurClientPage() {
       <PartnerTrustSection content={clientContentEn} />
       <AdvantagesGrid title="8 Advantages of Manufacturing at Dreamlab" content={advantagesContentEn} />
       <CtaSection {...ctaContentEn} />
-    </main>
+    </div>
   );
 }

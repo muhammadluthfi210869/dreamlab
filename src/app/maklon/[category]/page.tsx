@@ -217,7 +217,7 @@ export default async function MaklonCategoryPage({ params }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <JsonLd data={maklonSchema} />
       <section className="relative bg-gradient-to-b from-[#FDF8F3] to-white pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 text-center">
@@ -346,7 +346,7 @@ export default async function MaklonCategoryPage({ params }: Props) {
         productSlug={mapped?.productSlug}
       />
       <CtaSection title={`Wujudkan Brand ${pageName} Impian Anda dalam 3 Bulan`} />
-    </main>
+    </div>
   );
 }
 

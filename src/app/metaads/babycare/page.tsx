@@ -189,7 +189,7 @@ export default function BabyCareMetaAdsLP() {
         <div className="container-custom">
           <motion.div className="grid grid-cols-1 md:grid-cols-3 gap-10" variants={stagger}>
             {[
-              { value: '500+', label: 'Brand sudah diproduksi' },
+              { value: '1.000+', label: 'Brand sudah diproduksi' },
               { value: '5', label: 'Varian baby care siap custom' },
               { value: '100%', label: 'BPOM & Halal MUI terjamin' },
             ].map((stat, i) => (

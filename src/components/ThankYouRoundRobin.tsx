@@ -188,7 +188,7 @@ export function ThankYouRoundRobin({
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-16 md:py-20">
+      <div className="flex-1 flex items-center justify-center px-4 py-16 md:py-20">
         <div className="max-w-lg w-full mx-auto text-center space-y-6 md:space-y-8">
           <div className="w-20 h-20 rounded-full bg-brand-orange/10 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-10 h-10 text-brand-orange" />
@@ -263,7 +263,7 @@ export function ThankYouRoundRobin({
             )}
           </div>
         </div>
-      </main>
+      </div>
 
       <footer className="py-8 border-t border-gray-100 bg-white/50">
         <div className="container-custom text-center space-y-3">

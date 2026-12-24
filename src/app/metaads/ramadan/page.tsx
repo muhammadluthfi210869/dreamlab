@@ -114,7 +114,7 @@ export default function MetaAdsRamadanPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-[#212120] overflow-x-clip">
+    <div className="min-h-screen bg-white text-[#212120] overflow-x-clip">
       {/* 1. HERO (Full-bleed visible product background behind copy on both Mobile & Desktop) */}
       <section className="relative w-full min-h-[600px] sm:min-h-[640px] md:min-h-[620px] lg:min-h-[660px] flex items-center overflow-hidden bg-[#EAF2FA]">
         {/* Mobile Full-Bleed Background */}
@@ -378,6 +378,6 @@ export default function MetaAdsRamadanPage() {
         landingPage="/metaads/ramadan/"
         campaign="Promo Maklon Ramadan"
       />
-    </main>
+    </div>
   );
 }

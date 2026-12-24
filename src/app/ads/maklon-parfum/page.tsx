@@ -278,7 +278,7 @@ export default function MaklonParfumAdsLP() {
       `}</style>
 
       <div className="parfum-lp">
-        <main>
+        <div>
           {/* 1. HERO SECTION */}
           <section className="hero">
             <Image
@@ -345,8 +345,8 @@ export default function MaklonParfumAdsLP() {
             <div className="wrap">
               <div className="metric-card">
                 <h2>Dipercaya untuk Mengembangkan Brand Beauty</h2>
-                <div className="metric"><b data-count="500">500++</b><span>Brand bekerja sama</span></div>
-                <div className="metric"><b data-count="1000">1.000+</b><span>Produk dikembangkan</span></div>
+                <div className="metric"><b data-count="1000">1.000+</b><span>Brand bekerja sama</span></div>
+                <div className="metric"><b data-count="5000">5.000+</b><span>Formula produk dikembangkan</span></div>
               </div>
             </div>
           </section>
@@ -587,7 +587,7 @@ export default function MaklonParfumAdsLP() {
               <span>✓ MoU Kerahasiaan Formula (NDA)</span>
             </div>
           </section>
-        </main>
+        </div>
         
         {/* Floating WhatsApp CTA */}
         <button

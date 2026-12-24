@@ -206,12 +206,12 @@ export default function MaklonSunscreenAdsLP() {
             >
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-black text-[#F6911E] font-display leading-tight">500++</p>
-                  <p className="text-xs sm:text-[13px] font-bold text-[#454543]">Brand Telah Berkolaborasi</p>
+                  <p className="text-2xl sm:text-3xl font-black text-[#F6911E] font-display leading-tight">1.000+</p>
+                  <p className="text-xs sm:text-[13px] font-bold text-[#454543]">Brand Kerja Sama</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-black text-[#4898D3] font-display leading-tight">1000+</p>
-                  <p className="text-xs sm:text-[13px] font-bold text-[#454543]">Produk Sukses Diproduksi</p>
+                  <p className="text-2xl sm:text-3xl font-black text-[#4898D3] font-display leading-tight">5.000+</p>
+                  <p className="text-xs sm:text-[13px] font-bold text-[#454543]">Formula Produk Dikembangkan</p>
                 </div>
                 <div>
                   <p className="text-2xl sm:text-3xl font-black text-[#2A5841] font-display leading-tight">SPF 50+</p>

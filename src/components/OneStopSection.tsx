@@ -56,10 +56,11 @@ export default function OneStopSection({ title, subtitle, description, image, ct
             </div>
 
             <p className="text-[#777777] text-[15px] md:text-[16px] leading-[1.8] font-normal max-w-xl">
-              {description.split(/(perusahaan maklon kosmetik terpercaya|500\+ Brand|nilai jual tinggi di pasar)/).map((part, i) => (
+              {description.split(/(perusahaan maklon kosmetik terpercaya|1\.?000\+ Brand|nilai jual tinggi di pasar)/).map((part, i) => (
                 <span key={i} className={
                   part === "perusahaan maklon kosmetik terpercaya" || 
                   part === "1000+ Brand" || 
+                  part === "1.000+ Brand" || 
                   part === "nilai jual tinggi di pasar" ? "font-bold text-brand-black" : ""
                 }>
                   {part}

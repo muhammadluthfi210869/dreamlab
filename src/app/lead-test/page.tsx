@@ -23,7 +23,7 @@ export default function LeadTestPage() {
 
           <p className="text-gray-600 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
             Dari formulasi, produksi, hingga BPOM — satu atap.
-            <strong className="text-gray-900"> 500+ brand</strong> sudah memulai di sini.
+            <strong className="text-gray-900"> 1.000+ brand</strong> sudah memulai di sini.
           </p>
 
           <div className="max-w-md mx-auto">

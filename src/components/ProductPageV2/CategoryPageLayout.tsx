@@ -5,6 +5,8 @@ import ProductHero from "./ProductHero";
 import ProductAbout from "./ProductAbout";
 import ProductGrid from "./ProductGrid";
 import HaircareCatalogGrid from "./HaircareCatalogGrid";
+import SkincareCatalogGrid from "./SkincareCatalogGrid";
+import BodycareCatalogGrid from "./BodycareCatalogGrid";
 import SubCategoryGrid from "./SubCategoryGrid";
 import ProductPackagingGrid from "./ProductPackagingGrid";
 import AdvantagesGrid from "@/components/AdvantagesGrid";
@@ -19,6 +21,16 @@ import {
   HaircareBusinessPackages,
   HaircareClientsSection,
 } from "./HaircareSections";
+import {
+  SkincareActiveIngredientsSlider,
+  SkincareBusinessPackages,
+  SkincareClientsSection,
+} from "./SkincareSections";
+import {
+  BodycareActiveIngredientsSlider,
+  BodycareBusinessPackages,
+  BodycareClientsSection,
+} from "./BodycareSections";
 
 export interface CategoryPageLayoutProps {
   data: any;
@@ -33,25 +45,33 @@ export function StatStrip({ show }: { show: boolean }) {
   return <HaircareMarqueeBand />;
 }
 
-export function Intro({
-  show,
-  categoryName,
-}: {
-  show: boolean;
-  categoryName: string;
-}) {
-  if (!show) return null;
+export function Intro({ categoryName }: { categoryName: string }) {
   return <ProductAbout categoryName={categoryName} />;
 }
 
 export function Catalog({ data }: { data: any }) {
   const isHaircare = data.slug === "haircare";
+  const isSkincare = data.slug === "skincare";
+  const isBodycare = data.slug === "bodycare";
   const hasSubCategories =
     Array.isArray(data.subCategories) && data.subCategories.length > 0;
 
   if (isHaircare) {
     return (
       <HaircareCatalogGrid
+        products={data.products}
+        categorySlug={data.slug}
+      />
+    );
+  }
+
+  if (isSkincare) {
+    return <SkincareCatalogGrid data={data} />;
+  }
+
+  if (isBodycare) {
+    return (
+      <BodycareCatalogGrid
         products={data.products}
         categorySlug={data.slug}
       />
@@ -78,8 +98,8 @@ export function Catalog({ data }: { data: any }) {
   );
 }
 
-export function Benefits({ isHaircare }: { isHaircare: boolean }) {
-  if (isHaircare) {
+export function Benefits({ useShowcaseLayout }: { useShowcaseLayout: boolean }) {
+  if (useShowcaseLayout) {
     return <HaircareValueSection />;
   }
   return <AdvantagesGrid title="8 Keuntungan Maklon" />;
@@ -90,8 +110,20 @@ export function Legalitas({ show }: { show: boolean }) {
   return <OurCertification />;
 }
 
-export function Ingredients({ show }: { show: boolean }) {
+export function Ingredients({
+  show,
+  categorySlug,
+}: {
+  show: boolean;
+  categorySlug: string;
+}) {
   if (!show) return null;
+  if (categorySlug === "skincare") {
+    return <SkincareActiveIngredientsSlider />;
+  }
+  if (categorySlug === "bodycare") {
+    return <BodycareActiveIngredientsSlider />;
+  }
   return <HaircareActiveIngredientsSlider />;
 }
 
@@ -136,13 +168,37 @@ export function Marquee({ items }: { items?: string[] }) {
   );
 }
 
-export function Paket({ show }: { show: boolean }) {
+export function Paket({
+  show,
+  categorySlug,
+}: {
+  show: boolean;
+  categorySlug: string;
+}) {
   if (!show) return null;
+  if (categorySlug === "skincare") {
+    return <SkincareBusinessPackages />;
+  }
+  if (categorySlug === "bodycare") {
+    return <BodycareBusinessPackages />;
+  }
   return <HaircareBusinessPackages />;
 }
 
-export function Trust({ show }: { show: boolean }) {
+export function Trust({
+  show,
+  categorySlug,
+}: {
+  show: boolean;
+  categorySlug: string;
+}) {
   if (!show) return null;
+  if (categorySlug === "skincare") {
+    return <SkincareClientsSection />;
+  }
+  if (categorySlug === "bodycare") {
+    return <BodycareClientsSection />;
+  }
   return <HaircareClientsSection />;
 }
 
@@ -165,7 +221,10 @@ export function FinalCTA({ categoryName }: { categoryName: string }) {
 }
 
 export default function CategoryPageLayout({ data }: CategoryPageLayoutProps) {
-  const isHaircare = data.slug === "haircare";
+  const isShowcaseCategory =
+    data.slug === "haircare" ||
+    data.slug === "skincare" ||
+    data.slug === "bodycare";
   const hasPackaging = data.slug !== "parfum";
 
   return (
@@ -173,23 +232,23 @@ export default function CategoryPageLayout({ data }: CategoryPageLayoutProps) {
       {/* 1. Hero */}
       <Hero data={data} />
 
-      {/* 2. StatStrip (haircare) */}
-      <StatStrip show={isHaircare} />
+      {/* 2. StatStrip (haircare, skincare, bodycare) */}
+      <StatStrip show={isShowcaseCategory} />
 
       {/* 3. Intro ("Wujudkan Brand {X} Juaranya Formula") */}
-      <Intro show={!isHaircare} categoryName={data.name} />
+      <Intro categoryName={data.name} />
 
       {/* 4. Catalog ("… Siap Maklon") */}
       <Catalog data={data} />
 
       {/* 5. Benefits ("Keuntungan…" / "8 Keuntungan Maklon di Dreamlab") */}
-      <Benefits isHaircare={isHaircare} />
+      <Benefits useShowcaseLayout={isShowcaseCategory} />
 
-      {/* 6. Legalitas (haircare) */}
-      <Legalitas show={isHaircare} />
+      {/* 6. Legalitas (haircare & skincare) */}
+      <Legalitas show={isShowcaseCategory} />
 
-      {/* 7. Ingredients ("Bahan Aktif Unggulan …", haircare) */}
-      <Ingredients show={isHaircare} />
+      {/* 7. Ingredients ("Bahan Aktif Unggulan …", haircare & skincare) */}
+      <Ingredients show={isShowcaseCategory} categorySlug={data.slug} />
 
       {/* 8. Packaging ("Pilihan Kemasan … Premium") */}
       <Packaging show={hasPackaging} categorySlug={data.slug} />
@@ -200,11 +259,11 @@ export default function CategoryPageLayout({ data }: CategoryPageLayoutProps) {
       {/* 10. Marquee strip (only when page has separate marquee items) */}
       <Marquee items={data.marqueeItems} />
 
-      {/* 11. Paket ("Simulasi Paket Maklon …", haircare) */}
-      <Paket show={isHaircare} />
+      {/* 11. Paket ("Simulasi Paket Maklon …", haircare & skincare) */}
+      <Paket show={isShowcaseCategory} categorySlug={data.slug} />
 
-      {/* 12. Trust ("Dipercaya 1000+ Brand …", haircare) */}
-      <Trust show={isHaircare} />
+      {/* 12. Trust ("Dipercaya 1000+ Brand …", haircare & skincare) */}
+      <Trust show={isShowcaseCategory} categorySlug={data.slug} />
 
       {/* 13. FAQ ("Ketahui Lebih Lanjut …") */}
       <FAQ categorySlug={data.slug} categoryName={data.name} />

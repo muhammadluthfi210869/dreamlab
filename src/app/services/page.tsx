@@ -29,7 +29,7 @@ export default function ServicesPage() {
   const { hero } = servicesEditorialData;
 
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       <PageSchema
         url="https://dreamlab.id/services/"
         title="Layanan Maklon Kosmetik | Dreamlab"
@@ -47,7 +47,7 @@ export default function ServicesPage() {
         backgroundImage={hero.backgroundImage}
       />
       <ServicesWrapper />
-    </main>
+    </div>
   );
 }
 

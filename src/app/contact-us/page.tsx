@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="bg-[#FAF9F6] min-h-screen">
+    <div className="bg-[#FAF9F6] min-h-screen">
       <PageSchema
         url="https://dreamlab.id/contact-us/"
         title="Hubungi Dreamlab | Maklon Kosmetik Surabaya"
@@ -45,6 +45,6 @@ export default function ContactPage() {
         title="Wujudkan Brand Kosmetik Impian Anda Bersama Dreamlab"
         subtitle="Mulai konsultasi gratis formulasi produk dengan formulator R&D berpengalaman kami hari ini. Wujudkan brand impian Anda dalam waktu singkat!"
       />
-    </main>
+    </div>
   );
 }

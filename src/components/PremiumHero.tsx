@@ -65,8 +65,11 @@ export default function PremiumHero({ smallTitle, title, subtitle, ctaText, ctaL
     setInteractionTick((t) => t + 1);
   }, [totalSlides]);
 
-  // Continuous automatic rotation
+  // Continuous automatic rotation (paused when user prefers reduced motion)
   useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % totalSlides);
     }, AUTOPLAY_INTERVAL_MS);
@@ -103,12 +106,13 @@ export default function PremiumHero({ smallTitle, title, subtitle, ctaText, ctaL
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
-      className="relative w-full min-h-screen overflow-hidden flex items-center pt-24 lg:pt-0"
+      className="relative w-full min-h-[640px] sm:min-h-[700px] lg:min-h-screen overflow-hidden flex items-center pt-24 lg:pt-0"
     >
       {/* Background Visual Image Carousel (Full Screen Background on Mobile, Tablet & Desktop) */}
       <div className="absolute inset-0 z-0 select-none pointer-events-none">
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === activeIndex;
+          const isLcpSlide = index === 0;
           return (
             <div
               key={slide.id}
@@ -123,13 +127,13 @@ export default function PremiumHero({ smallTitle, title, subtitle, ctaText, ctaL
                 alt={slide.alt}
                 title={`${title} - Dreamlab Indonesia`}
                 fill
-                priority
-                fetchPriority={index === 0 ? "high" : "auto"}
-                loading="eager"
-                decoding="sync"
+                priority={isLcpSlide}
+                fetchPriority={isLcpSlide ? "high" : "low"}
+                loading={isLcpSlide ? "eager" : "lazy"}
+                decoding={isLcpSlide ? "sync" : "async"}
                 className="object-cover object-[75%_center] sm:object-[72%_center] md:object-[68%_center] lg:object-center"
                 sizes="100vw"
-                quality={92}
+                quality={82}
               />
             </div>
           );

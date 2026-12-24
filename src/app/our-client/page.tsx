@@ -31,7 +31,7 @@ export default function OurClientPage() {
   const { testimonials } = homepageData;
 
   return (
-    <main className="min-h-screen bg-brand-white pt-20 md:pt-28">
+    <div className="min-h-screen bg-brand-white pt-20 md:pt-28">
       <PageSchema
         url="https://dreamlab.id/our-client/"
         title="Client Dreamlab | 1000+ Brand Percaya Produksi"
@@ -46,6 +46,6 @@ export default function OurClientPage() {
       <PartnerTrustSection />
       <AdvantagesGrid title="8 Keuntungan Maklon" />
       <CtaSection />
-    </main>
+    </div>
   );
 }

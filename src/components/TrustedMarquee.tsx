@@ -34,9 +34,9 @@ export default function TrustedMarquee({ title, subtitle, logos }: TrustedMarque
               transition={{ delay: 0.2 }}
               className="text-[#777777] text-[16px] md:text-[18px] lg:text-[20px] font-text leading-[1.7] font-medium"
             >
-              {subtitle.split('500+').map((part, i) => (
+              {subtitle.split('1.000+').map((part, i) => (
                 <span key={i}>
-                  {i === 0 ? part : <><span className="font-bold text-brand-black">500+</span>{part}</>}
+                  {i === 0 ? part : <><span className="font-bold text-brand-black">1.000+</span>{part}</>}
                 </span>
               ))}
             </motion.p>

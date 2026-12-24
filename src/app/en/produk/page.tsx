@@ -148,7 +148,7 @@ const enFaqSchema = {
 
 export default function EnProdukPage() {
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       <JsonLd data={enFaqSchema} />
 
       <section className="py-16 bg-brand-black">
@@ -292,6 +292,6 @@ export default function EnProdukPage() {
 
       {/* CTA */}
       <CtaSection {...ctaContentEn} />
-    </main>
+    </div>
   );
 }

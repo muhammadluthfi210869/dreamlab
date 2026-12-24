@@ -115,7 +115,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const seoData = await getSEOData(`/category/${slug}`);
 
   return (
-    <main className="min-h-screen bg-[#FFFFFB]">
+    <div className="min-h-screen bg-[#FFFFFB]">
       <section className="pt-32 pb-16 bg-brand-black relative overflow-hidden">
         <div className="absolute inset-0">
           <Image
@@ -191,7 +191,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     )}
                   </div>
                 </section>
-    </main>
+    </div>
           );
 }
 

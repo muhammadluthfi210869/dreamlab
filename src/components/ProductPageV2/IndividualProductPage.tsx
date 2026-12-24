@@ -32,7 +32,6 @@ import {
   HaircareClientsSection,
 } from "./HaircareSections";
 import {
-  DreamlabIntroSection,
   DreamlabDocumentationSection,
 } from "@/components/ProdukShowcaseSections";
 
@@ -231,7 +230,7 @@ export default function IndividualProductPage({
     : productData.tags.filter((t) => t !== "Baru");
 
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       {/* 1. Hero Section */}
       <ProductHero 
         categoryData={categoryData}
@@ -246,10 +245,6 @@ export default function IndividualProductPage({
         points={strategic.marketPotential.points}
         image={getProductCardImagePath(productData.slug, categoryData.slug) || productData.heroImage}
       />
-
-      {isHaircare && (
-        <DreamlabIntroSection ctaHref="/thankyou/google/?source=haircare-product-tentang" />
-      )}
 
       {/* 2b. Spesifikasi, Ukuran, Waktu Produksi, Bahan Aktif & Detail Produk (SSR HTML) */}
       <section className="py-14 md:py-20 bg-gradient-to-b from-[#F5F9FE] via-[#FAF9F6] to-white border-y border-blue-100/60">
@@ -474,6 +469,6 @@ export default function IndividualProductPage({
 
       {/* 8. CTA Section */}
       <CtaSection title={`Wujudkan Brand ${productData.name} Impian Anda dalam 3 Bulan`} />
-    </main>
+    </div>
   );
 }

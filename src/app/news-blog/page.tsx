@@ -112,7 +112,7 @@ export default function BlogArchivePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FFFFFB]">
+    <div className="min-h-screen bg-[#FFFFFB]">
       {/* Premium Header */}
       <section className="pt-32 pb-16 bg-brand-black relative overflow-hidden">
         <div className="absolute inset-0">
@@ -427,6 +427,6 @@ onChange={(e) => handleSearch(e.target.value)}
             </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

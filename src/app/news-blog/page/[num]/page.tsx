@@ -69,7 +69,7 @@ export default async function BlogPaginationPage({ params }: BlogPaginationProps
   }
 
   return (
-    <main className="min-h-screen bg-[#FFFFFB]">
+    <div className="min-h-screen bg-[#FFFFFB]">
       <section className="pt-32 pb-16 bg-brand-black relative overflow-hidden">
         <div className="absolute inset-0">
           <Image 
@@ -161,7 +161,7 @@ export default async function BlogPaginationPage({ params }: BlogPaginationProps
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

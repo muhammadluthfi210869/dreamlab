@@ -4,7 +4,6 @@ import { getProductDataV2, getSubCategory, getAllSubCategories, getFlatCategoryP
 import { getCardImagePath } from "@/data/product-card-images";
 import { getProductTitle, getProductMetaDescription, getCategoryTitle, getCategoryMetaDescription, getSubCategoryMetaDescription } from "@/data/keywords";
 import ProductHero from "@/components/ProductPageV2/ProductHero";
-import ProductAbout from "@/components/ProductPageV2/ProductAbout";
 import ProductGrid from "@/components/ProductPageV2/ProductGrid";
 import SubCategoryGrid from "@/components/ProductPageV2/SubCategoryGrid";
 import IndividualProductPage from "@/components/ProductPageV2/IndividualProductPage";
@@ -70,13 +69,11 @@ export default async function CatchAllPage({ params }: Props) {
           certifications: ["BPOM RI", "CPKB Grade A", "Halal MUI"],
         });
         return (
-          <main className="min-h-screen bg-white">
+          <div className="min-h-screen bg-white">
             <JsonLd data={schema} />
             <ProductHero categoryData={enrichedData} subCategorySlug={segment} />
-            {category === "skincare" || category === "decorative" ? (
+            {(category === "skincare" || category === "decorative") && (
               <ProductSubCategoryFormula categorySlug={category} subCategoryName={subData.name} />
-            ) : (
-              <ProductAbout categoryName={subData.name} />
             )}
             <ProductGrid products={subData.products} categorySlug={category} subCategorySlug={segment} />
             <ProductPackagingGrid categorySlug={category} subCategorySlug={segment} />
@@ -86,7 +83,7 @@ export default async function CatchAllPage({ params }: Props) {
             <ProductProcess />
             <CtaSection title={`Wujudkan Brand ${subData.name} Impian Anda dalam 3 Bulan`} />
             <ProductFAQ categorySlug={category} categoryName={subData.name} subCategorySlug={segment} />
-          </main>
+          </div>
         );
       }
     }

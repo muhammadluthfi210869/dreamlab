@@ -63,7 +63,7 @@ const fakeProductData = {
 
 function DeodorantHubPageInner({ categoryData }: DeodorantHubPageProps) {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <ProductHero
         categoryData={categoryData}
         productData={
@@ -149,7 +149,7 @@ function DeodorantHubPageInner({ categoryData }: DeodorantHubPageProps) {
         products={categoryData.relatedProducts}
         currentProductSlug="deodorant"
       />
-    </main>
+    </div>
   );
 }
 

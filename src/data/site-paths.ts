@@ -222,6 +222,7 @@ export const SITE_PATHS: string[] = [
   "maklon-body-care/soothing-gel",
   "maklon-body-lotion-bayi",
   "maklon-body-lotion-dupe-highend",
+  "maklon-body-lotion-spf",
   "maklon-body-scrub",
   "maklon-body-serum",
   "maklon-body-wash-berkualitas-dan-bersertifikat-bpom",

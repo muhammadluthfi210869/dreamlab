@@ -143,7 +143,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff8ef_100%)] px-4 py-16 text-[#1f1f1d] sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#fffdf8_0%,#fff8ef_100%)] px-4 py-16 text-[#1f1f1d] sm:px-6 lg:px-8">
       <JsonLd data={faqSchema} />
 
       <div className="mx-auto max-w-5xl space-y-8">
@@ -280,6 +280,6 @@ export default function Page() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

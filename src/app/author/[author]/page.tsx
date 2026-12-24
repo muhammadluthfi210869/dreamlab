@@ -69,7 +69,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[#FFFFFB]">
+    <div className="min-h-screen bg-[#FFFFFB]">
       <section className="pt-48 pb-24 bg-brand-black relative overflow-hidden">
         <div className="container-custom relative z-10">
           <div className="max-w-3xl">
@@ -122,7 +122,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

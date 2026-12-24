@@ -6,7 +6,7 @@ export const metadata = {
 
 export default function CatchAllNotFound() {
   return (
-    <main className="min-h-screen bg-brand-white flex items-center justify-center">
+    <div className="min-h-screen bg-brand-white flex items-center justify-center">
       <div className="container-custom py-32 text-center">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-[200px] md:text-[280px] font-black text-brand-black leading-none tracking-tighter">
@@ -27,6 +27,6 @@ export default function CatchAllNotFound() {
           </a>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

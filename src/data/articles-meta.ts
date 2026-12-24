@@ -5246,6 +5246,26 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 6
   },
   {
+    "slug": "/maklon-body-lotion-spf",
+    "title": "Maklon Body Lotion SPF: 6 Ide Produk, Syarat Klaim SPF dan Uji yang Dibutuhkan",
+    "publishDate": "2026-12-24T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik",
+      "Formula & R&D"
+    ],
+    "tags": [
+      "maklon body lotion spf",
+      "formula body lotion spf",
+      "uji spf kosmetik",
+      "syarat klaim spf bpom",
+      "maklon body lotion sunscreen"
+    ],
+    "featuredImage": "/images/artikel-maklon-body-lotion-spf/maklon-body-lotion-spf-uji-klaim.webp",
+    "excerpt": "Pelajari 6 ide produk body lotion SPF, pilihan UV filter, syarat klaim SPF BPOM, pengujian SPF, dan estimasi modal produksi bersama Dreamlab.",
+    "readingMinutes": 7
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

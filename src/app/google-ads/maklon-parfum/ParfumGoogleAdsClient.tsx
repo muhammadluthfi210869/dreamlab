@@ -165,7 +165,7 @@ export default function ParfumGoogleAdsClient() {
         }
       `}} />
       <div className="parfum-lp">
-        <main>
+        <div>
           <section className="hero">
             <Image className="hero-bg" src="/assets/maklon-parfum/hero-parfum.webp" alt="Koleksi botol parfum untuk pengembangan brand" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
             <div className="hero-shade"></div>
@@ -277,7 +277,7 @@ export default function ParfumGoogleAdsClient() {
           {/* BRAND / OUR CLIENT - LOGO BERJALAN */}
           <LogoScroll 
             logos={aboutData.partnerLogos} 
-            headline="DIPERCAYA 500+ BRAND UNTUK MENGEMBANGKAN PRODUK BEAUTY"
+            headline="DIPERCAYA 1.000+ BRAND UNTUK MENGEMBANGKAN PRODUK BEAUTY"
             subHeadline="Dipercaya oleh berbagai brand beauty untuk mengembangkan produk yang siap bersaing di pasar."
           />
 
@@ -287,7 +287,7 @@ export default function ParfumGoogleAdsClient() {
             <p>Mulai dari konsep aroma sampai siap masuk market bersama Dreamlab.</p>
             <button type="button" className="btn track" data-location="closing" onClick={() => openQualification("closing")}>KONSULTASI BRAND ANDA &rarr;</button>
           </section>
-        </main>
+        </div>
         
         <button type="button" className="wa track" data-location="floating-whatsapp" onClick={() => openQualification("floating-whatsapp")} aria-label="Konsultasi WhatsApp">
           ✆

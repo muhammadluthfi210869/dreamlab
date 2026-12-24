@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       <PageSchema
         url={PAGE_URL}
         title={PAGE_TITLE}
@@ -151,6 +151,6 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

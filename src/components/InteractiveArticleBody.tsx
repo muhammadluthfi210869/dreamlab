@@ -63,6 +63,17 @@ export default function InteractiveArticleBody({ htmlContent }: InteractiveArtic
       });
     }
 
+    const spfCalcRoot = el.querySelector('#body-lotion-spf-calculator-root');
+    if (spfCalcRoot && !spfCalcRoot.hasAttribute('data-mounted')) {
+      spfCalcRoot.setAttribute('data-mounted', 'true');
+      import('react-dom/client').then(({ createRoot }) => {
+        import('./body-lotion-spf/BodyLotionSpfCalculator').then(({ default: BodyLotionSpfCalculator }) => {
+          const root = createRoot(spfCalcRoot);
+          root.render(React.createElement(BodyLotionSpfCalculator));
+        });
+      });
+    }
+
     const checklistRoot = el.querySelector('#bodycare-checklist-root');
     if (checklistRoot && !checklistRoot.hasAttribute('data-mounted')) {
       checklistRoot.setAttribute('data-mounted', 'true');

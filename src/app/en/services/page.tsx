@@ -29,7 +29,7 @@ export default function EnServicesPage() {
   const { hero } = servicesEditorialDataEn;
 
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       <PageSchema
         url="https://dreamlab.id/en/services/"
         title="Cosmetic Manufacturing Services | Dreamlab"
@@ -50,6 +50,6 @@ export default function EnServicesPage() {
         secondaryCta={hero.secondaryCta}
       />
       <ServicesWrapper content={servicesWrapperContentEn} />
-    </main>
+    </div>
   );
 }

@@ -307,7 +307,7 @@ export default function PromoKemerdekaanThankYouGoogleAds() {
         />
       </div>
 
-      <main className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-12">
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-12">
         <div className="w-full max-w-md mx-auto">
           {/* Card */}
           <div className="bg-white rounded-3xl border border-neutral-100 shadow-[0_24px_60px_rgba(11,37,64,0.08)] p-6 sm:p-8 text-center space-y-6">
@@ -395,7 +395,7 @@ export default function PromoKemerdekaanThankYouGoogleAds() {
             </p>
           </footer>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

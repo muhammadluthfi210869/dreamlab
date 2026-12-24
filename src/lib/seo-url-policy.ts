@@ -109,6 +109,8 @@ const noindexOnlyPaths = [
   '/author/admin/page',
   '/author/admin',
   '/news-blog/page',
+  // Preview draft awaiting publication approval
+  '/maklon-body-lotion-spf',
   // FASE 2: hanya /produk/pkrt yang tetap noindex (sengaja di-exclude).
   // babycare, footcare, decorative di-un-noindex — produknya punya konten
   // substansial dan kini menjadi kanonis di /produk/*.

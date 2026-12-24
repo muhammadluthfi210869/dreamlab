@@ -68,7 +68,7 @@ export default function MediaCoverage({ title, logos }: MediaProps) {
                   fill
                   className="object-contain filter-none opacity-100 drop-shadow-sm hover:drop-shadow-md"
                   sizes="(max-width: 640px) 192px, (max-width: 768px) 256px, 320px"
-                  priority={idx < 6}
+                  loading="lazy"
                 />
               </div>
             ))}

@@ -50,7 +50,7 @@ export default function EnHome() {
   const { hero, trustedBrands, media, blog } = homepageDataEn;
 
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       {/* 1. HERO SECTION — komponen PremiumHero (sama persis dengan versi Indonesia) */}
       <PremiumHero
         smallTitle={hero.smallTitle}
@@ -125,6 +125,6 @@ export default function EnHome() {
         seeAllText={homeBlogContentEn.seeAllText}
         readMoreText={homeBlogContentEn.readMoreText}
       />
-    </main>
+    </div>
   );
 }

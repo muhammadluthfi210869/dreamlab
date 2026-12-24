@@ -295,7 +295,7 @@ export default function LandingMofBofPage() {
         <div className="container-custom">
           <motion.div className="grid grid-cols-1 md:grid-cols-3 gap-10" variants={stagger}>
             {[
-              { value: '500+', label: 'Brand sudah diproduksi' },
+              { value: '1.000+', label: 'Brand sudah diproduksi' },
               { value: '1:1', label: '1 Klien = 1 Formula (bukan template)' },
               { value: '7', label: 'Kategori produk didukung' },
             ].map((stat, i) => (

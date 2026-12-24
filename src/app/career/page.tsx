@@ -53,7 +53,7 @@ export default function CareerPage() {
   };
 
   return (
-    <main className="bg-[#FAF9F6] text-brand-black min-h-screen font-sans selection:bg-[#f39200] selection:text-white">
+    <div className="bg-[#FAF9F6] text-brand-black min-h-screen font-sans selection:bg-[#f39200] selection:text-white">
       
       {/* 1. HERO SECTION */}
       <section className="relative w-full min-h-[95vh] flex items-center pt-36 sm:pt-44 md:pt-48 pb-24 md:pb-32 bg-[#E5EEF9]">
@@ -193,6 +193,6 @@ export default function CareerPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

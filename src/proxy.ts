@@ -99,7 +99,6 @@ export function proxy(request: NextRequest) {
     '/maklon-footcare/': '/produk/footcare/',
     '/maklon-baby-care/': '/produk/babycare/',
     '/maklon-haircare/': '/produk/haircare/',
-    '/maklon-parfum/': '/produk/parfum/',
     '/bisnis-men-grooming/': '/category/maklon-kosmetik/',
     // Legacy bisnis categories → Panduan Bisnis
     '/bisnis-kosmetik/': '/category/panduan-bisnis/',
@@ -181,7 +180,7 @@ export function proxy(request: NextRequest) {
       const subPath = pathname.slice(directSlugPrefixMatch.length);
       canonicalUrl.pathname = `${target.replace(/\/$/, '')}/${subPath.replace(/^\//, '')}`;
     } else if (directSlugMatch) {
-      canonicalUrl.pathname = LEGACY_SLUG_REDIRECTS[pathname];
+      canonicalUrl.pathname = directSlugMatch;
     }
 
     if (shouldForceHttps) {
@@ -302,6 +301,23 @@ export function proxy(request: NextRequest) {
     const canonicalUrl = new URL(nextUrl.toString());
     canonicalUrl.pathname = legacyRedirect;
     return NextResponse.redirect(canonicalUrl, 301);
+  }
+
+  // 308 redirect paths without trailing slash to trailing-slash canonical URL.
+  // Exclude /api, /_next, files with extensions (.xml, .txt, images, etc.),
+  // and /maklon-parfum/* (handled directly in a single 308 hop by next.config.ts).
+  const isMaklonParfumPath = pathname === '/maklon-parfum' || pathname.startsWith('/maklon-parfum/');
+  const hasFileExtension = /\.[a-z0-9]{1,8}$/i.test(pathname);
+  if (
+    !pathname.endsWith('/') &&
+    !pathname.startsWith('/api') &&
+    !pathname.startsWith('/_next') &&
+    !isMaklonParfumPath &&
+    !hasFileExtension
+  ) {
+    const canonicalUrl = new URL(nextUrl.toString());
+    canonicalUrl.pathname = `${pathname}/`;
+    return NextResponse.redirect(canonicalUrl, 308);
   }
 
   // NOTE: Middleware soft-404 (pengecekan SITE_PATHS) DIHAPUS.

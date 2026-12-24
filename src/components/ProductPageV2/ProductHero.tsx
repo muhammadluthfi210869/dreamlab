@@ -724,7 +724,7 @@ export default function ProductHero({ categoryData, productData, subCategorySlug
       },
       bodycare: {
         headline: <>Jasa Maklon <br /> {title} <span className="text-brand-orange">Premium</span> <br /> BPOM & Halal</>,
-        description: "Ingin punya brand body care sendiri? Dreamlab adalah solusi Anda untuk mengembangkan rangkaian perawatan tubuh — dari body lotion, body wash, body scrub, body butter, massage oil, hingga body serum — dengan formula premium sesuai konsep brand Anda."
+        description: "19 formula siap maklon, dari body lotion, body serum, body scrub, hingga deodorant. Pilih formula dasar, sesuaikan bahan aktif, aroma, dan kemasan, lalu kami urus BPOM, Halal, dan produksinya di pabrik CPKB Grade A."
       },
       decorative: {
         headline: <>Jasa Maklon <br /> {title} <span className="text-brand-orange">Premium</span> <br /> BPOM & Halal</>,

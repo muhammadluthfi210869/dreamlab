@@ -209,7 +209,15 @@ const packagingMaps: Record<string, Record<string, string[]>> = {
 };
 
 const categoryIconOverrides: Record<string, string[]> = {
-  bodycare: ["bottle.webp", "custom-kemasan- dreamlab-maklon-kosmetik .png"],
+  bodycare: [
+    "maklon-kosmetik-pump-botol.svg",
+    "maklon-kosmetik-fliptop-botol.svg",
+    "maklon-kosmetik-jar-bodycare.svg",
+    "maklon-kosmetik-tube.svg",
+    "maklon-kosmetik-spray-botol.svg",
+    "maklon-kosmetik-dropper-botol.svg",
+    "maklon-kosmetik-roll-on-botol.svg",
+  ],
   haircare: ["bottle.webp", "custom-kemasan- dreamlab-maklon-kosmetik .png"],
   babycare: ["bottle.webp", "custom-kemasan- dreamlab-maklon-kosmetik .png"],
   footcare: ["maklon-kosmetik-tube.svg", "maklon-kosmetik-jar.svg", "maklon-kosmetik-spray-botol-plastik.png", "custom-kemasan- dreamlab-maklon-kosmetik .png"],
@@ -236,12 +244,12 @@ const decorativeSubCategoryTabs: SubCategoryTab[] = [
 
 const skincareIconFiles: Record<string, string[]> = {
   cream: ["maklon-kosmetik-jar.svg", "maklon-kosmetik-tube.svg", "maklon-kosmetik-airless-pump.svg"],
-  "face-mask": ["bottle.webp"],
-  sunscreen: ["bottle.webp"],
-  cleansing: ["bottle.webp"],
-  "face-wash": ["bottle.webp"],
-  "facial-toner": ["bottle.webp"],
-  "facial-serum": ["bottle.webp"],
+  "face-mask": ["maklon-kosmetik-jar.svg", "maklon-kosmetik-tube.svg"],
+  sunscreen: ["maklon-kosmetik-tube.svg", "maklon-kosmetik-airless-pump.svg"],
+  cleansing: ["maklon-kosmetik-pump-botol.svg", "bottle.webp"],
+  "face-wash": ["maklon-kosmetik-tube.svg", "maklon-kosmetik-pump-botol.svg"],
+  "facial-toner": ["maklon-kosmetik-spray-botol.svg", "bottle.webp"],
+  "facial-serum": ["maklon-kosmetik-dropper-botol.svg", "maklon-kosmetik-airless-pump.svg"],
 };
 
 const decorativeIconFiles: Record<string, string[]> = {

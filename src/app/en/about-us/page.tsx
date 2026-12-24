@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function EnAboutPage() {
   return (
-    <main className="min-h-screen bg-brand-white">
+    <div className="min-h-screen bg-brand-white">
       <PageSchema
         url="https://dreamlab.id/en/about-us/"
         title="About Dreamlab | Skincare & Parfum Manufacturing BPOM"
@@ -45,6 +45,6 @@ export default function EnAboutPage() {
         cta={ctaContentEn}
         content={aboutSectionContentEn}
       />
-    </main>
+    </div>
   );
 }

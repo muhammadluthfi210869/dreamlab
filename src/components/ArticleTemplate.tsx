@@ -1,19 +1,15 @@
-'use client';
-
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  CheckCircle2,
   Clock,
-  Copy,
   MessageCircle,
-  Share2,
 } from 'lucide-react';
 import JsonLd from './JsonLd';
 import { generatePageSchema } from '@/lib/schema-generator';
 import RelatedLinks from './RelatedLinks';
 import InteractiveArticleBody from './InteractiveArticleBody';
+import ArticleShareButtons from './ArticleShareButtons';
 import { getCategoryDisplay, resolveBlogCategory } from '@/data/blog-categories';
 import { resolveArticleImageSrc, resolveSiteImageUrl } from '@/lib/asset-paths';
 import '@/styles/legacy-elementor.css';
@@ -45,48 +41,36 @@ interface ArticleTemplateProps {
 }
 
 const ArticleTemplate: React.FC<ArticleTemplateProps> = ({ article, recentPosts = [], allArticles = [], faqs = [] }) => {
-  const [copied, setCopied] = useState(false);
-
   const articleUrl = `https://dreamlab.id${article.slug.startsWith('/') ? article.slug : `/${article.slug}`}`;
 
-  const readingTime = useMemo(() => {
-    const text = article.content.replace(/<[^>]*>/g, '');
-    const wordCount = text.split(/\s+/).length;
-    const time = Math.ceil(wordCount / 200);
-    return time < 1 ? 1 : time;
-  }, [article.content]);
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(articleUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const text = article.content.replace(/<[^>]*>/g, '');
+  const wordCount = text.split(/\s+/).length;
+  const computedTime = Math.ceil(wordCount / 200);
+  const readingTime = computedTime < 1 ? 1 : computedTime;
 
   const featuredImageSrc = resolveArticleImageSrc(article.featuredImage);
   const categoryDef = resolveBlogCategory(article.categories[0]);
   const categoryDisplay = getCategoryDisplay(article.categories[0]);
   const categoryPath = categoryDef ? `/category/${categoryDef.slug}/` : '/news-blog/';
 
-  const tocHeadings = useMemo(() => {
-    const matches = Array.from(
-      article.content.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi)
-    );
-    return matches
-      .map((m) => {
-        const attrs = m[1] || '';
-        if (/data-toc-exclude\s*=\s*["']true["']/i.test(attrs)) return null;
-        const idMatch = /\bid\s*=\s*["']([^"']+)["']/i.exec(attrs);
-        const labelMatch = /\bdata-toc-label\s*=\s*["']([^"']+)["']/i.exec(attrs);
-        const rawText = (labelMatch ? labelMatch[1] : m[2])
-          .replace(/<[^>]*>/g, '')
-          .replace(/&amp;/g, '&')
-          .replace(/^\d+[\.\)]\s*/, '')
-          .trim();
-        if (!idMatch?.[1] || !rawText) return null;
-        return { id: idMatch[1], text: rawText };
-      })
-      .filter((h): h is { id: string; text: string } => Boolean(h));
-  }, [article.content]);
+  const matches = Array.from(
+    article.content.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi)
+  );
+  const tocHeadings = matches
+    .map((m) => {
+      const attrs = m[1] || '';
+      if (/data-toc-exclude\s*=\s*["']true["']/i.test(attrs)) return null;
+      const idMatch = /\bid\s*=\s*["']([^"']+)["']/i.exec(attrs);
+      const labelMatch = /\bdata-toc-label\s*=\s*["']([^"']+)["']/i.exec(attrs);
+      const rawText = (labelMatch ? labelMatch[1] : m[2])
+        .replace(/<[^>]*>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/^\d+[\.\)]\s*/, '')
+        .trim();
+      if (!idMatch?.[1] || !rawText) return null;
+      return { id: idMatch[1], text: rawText };
+    })
+    .filter((h): h is { id: string; text: string } => Boolean(h));
 
   const pageSchema = generatePageSchema({
     url: articleUrl,
@@ -174,6 +158,7 @@ const ArticleTemplate: React.FC<ArticleTemplateProps> = ({ article, recentPosts 
                 quality={75}
                 className="w-full h-auto"
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 1280px) 100vw, 896px"
               />
             </div>
@@ -269,36 +254,7 @@ const ArticleTemplate: React.FC<ArticleTemplateProps> = ({ article, recentPosts 
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-neutral-200/50 text-xs max-w-4xl mx-auto xl:max-w-none">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={copyToClipboard}
-                    className="flex items-center gap-2 bg-white hover:bg-neutral-50 text-neutral-600 px-3.5 py-2 rounded-xl transition-all font-bold border border-neutral-200"
-                  >
-                    {copied ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                        <span className="text-emerald-500">Tersalin</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" />
-                        <span>Salin Link</span>
-                      </>
-                    )}
-                  </button>
-
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(`${article.title} - ${articleUrl}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-white hover:bg-neutral-50 text-neutral-600 px-3.5 py-2 rounded-xl transition-all font-bold border border-neutral-200"
-                  >
-                    <Share2 className="w-4 h-4" />
-                    <span>Bagikan WA</span>
-                  </a>
-                </div>
-              </div>
+              <ArticleShareButtons articleTitle={article.title} articleUrl={articleUrl} />
 
               <div className="max-w-4xl mx-auto xl:max-w-none">
                 <RelatedLinks currentSlug={article.slug} categories={article.categories} allArticles={allArticles} />

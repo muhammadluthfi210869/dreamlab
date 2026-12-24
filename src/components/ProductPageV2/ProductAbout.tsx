@@ -82,9 +82,9 @@ export default function ProductAbout({ categoryName }: ProductAboutProps) {
               />
             </div>
 
-            {/* Rotating Badge with existing "1000++ / Brand Sukses" text */}
+            {/* Rotating Badge with "1.000+ / Brand Sukses" text */}
             <div
-              aria-label="1000++ Brand Sukses"
+              aria-label="1.000+ Brand Sukses"
               className="absolute left-0 top-0 sm:left-[4px] sm:top-[8px] size-[118px] sm:size-[168px] rounded-full bg-[#F39200] shadow-[0_18px_40px_-14px_rgba(243,146,0,0.75)] grid place-items-center z-20"
             >
               <svg
@@ -106,7 +106,7 @@ export default function ProductAbout({ categoryName }: ProductAboutProps) {
               </svg>
               <div className="text-center text-white leading-none">
                 <span className="block font-display text-[25px] sm:text-[34px] font-normal">
-                  1000++
+                  1.000+
                 </span>
                 <span className="block font-sans font-semibold text-[8px] sm:text-[9.5px] uppercase tracking-[0.14em] mt-[4px]">
                   Brand Sukses

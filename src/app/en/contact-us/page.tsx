@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function EnContactPage() {
   return (
-    <main className="bg-[#FAF9F6] min-h-screen">
+    <div className="bg-[#FAF9F6] min-h-screen">
       <PageSchema
         url="https://dreamlab.id/en/contact-us/"
         title="Contact Dreamlab | Cosmetic Manufacturing Surabaya"
@@ -47,6 +47,6 @@ export default function EnContactPage() {
         subtitle="Start a free product formulation consultation with our experienced R&D formulators today. Make your dream brand a reality in no time!"
         buttonText="CONSULT TODAY !"
       />
-    </main>
+    </div>
   );
 }

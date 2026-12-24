@@ -172,12 +172,12 @@ export default function MaklonSkincareAdsLP() {
         <div className="container-custom max-w-4xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 items-center">
             <div className="flex flex-col items-center justify-center md:border-r border-neutral-200 py-4">
-              <span className="text-[44px] md:text-[56px] font-extrabold text-[#2F6BFF] leading-none mb-2 font-display">500+</span>
-              <span className="text-[13px] md:text-[15px] font-bold text-brand-black uppercase tracking-widest text-center">BRAND TELAH BEKERJA SAMA</span>
+              <span className="text-[44px] md:text-[56px] font-extrabold text-[#2F6BFF] leading-none mb-2 font-display">1.000+</span>
+              <span className="text-[13px] md:text-[15px] font-bold text-brand-black uppercase tracking-widest text-center">BRAND KERJA SAMA</span>
             </div>
             <div className="flex flex-col items-center justify-center py-4">
-              <span className="text-[44px] md:text-[56px] font-extrabold text-[#2F6BFF] leading-none mb-2 font-display">1000+</span>
-              <span className="text-[13px] md:text-[15px] font-bold text-brand-black uppercase tracking-widest text-center">PRODUK TELAH DIKEMBANGKAN</span>
+              <span className="text-[44px] md:text-[56px] font-extrabold text-[#2F6BFF] leading-none mb-2 font-display">5.000+</span>
+              <span className="text-[13px] md:text-[15px] font-bold text-brand-black uppercase tracking-widest text-center">FORMULA PRODUK DIKEMBANGKAN</span>
             </div>
           </div>
         </div>

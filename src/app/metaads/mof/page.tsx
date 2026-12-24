@@ -693,7 +693,7 @@ export default function MetaAdsMofLandingPage() {
         <div className="text-center mt-2 px-4">
           <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-neutral-700 bg-[#FAF8F5] px-4 py-1.5 rounded-full border border-neutral-200">
             <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            500+ Brand Telah Sukses Rilis Bersama Dreamlab
+            1.000+ Brand Telah Sukses Rilis Bersama Dreamlab
           </span>
         </div>
       </section>
