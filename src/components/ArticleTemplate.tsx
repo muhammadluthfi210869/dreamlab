@@ -102,6 +102,16 @@ const ArticleTemplate: React.FC<ArticleTemplateProps> = ({ article, recentPosts 
       dateModified: article.updatedDate || article.publishDate,
       author: article.author,
     },
+    ...(article.slug.replace(/\/+$/, '') === '/jasa-maklon-hampers-ramadan'
+      ? {
+          service: {
+            name: 'Jasa Maklon Hampers Ramadan 2027',
+            serviceType: 'Maklon kosmetik untuk hampers Ramadan',
+            description:
+              'Pengembangan dan produksi skincare, bodycare dan parfum untuk hampers custom brand sesuai kebutuhan proyek.',
+          },
+        }
+      : {}),
     faqs: faqs.length > 0 ? faqs : undefined,
   });
 

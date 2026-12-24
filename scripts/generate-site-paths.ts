@@ -17,7 +17,7 @@ const staticRoutes = [
   '/services', '/contact-us', '/contact-medsos', '/our-client', '/career',
   '/terms-of-service', '/privacy-policy', '/estimasi-biaya-maklon-kosmetik',
   '/biaya-maklon-skincare', '/moq-maklon-kosmetik', '/jasa-maklon-kosmetik',
-  '/jasa-maklon-hampers-ramadan', '/private-label-kosmetik', '/lead-test', '/landing/mof-bof',
+  '/private-label-kosmetik', '/lead-test', '/landing/mof-bof',
   '/ads/maklon-body-care', '/ads/maklon-hair-care', '/ads/maklon-parfum', '/ads/maklon-skincare',
   '/ads/thankyou/google', '/ads/thankyou/google-ads', '/ads/thankyou/metaads', '/ads/thankyou-medsos',
   '/google-ads/maklon-body-care', '/google-ads/maklon-hair-care',

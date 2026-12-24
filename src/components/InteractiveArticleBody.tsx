@@ -52,6 +52,17 @@ export default function InteractiveArticleBody({ htmlContent }: InteractiveArtic
       });
     }
 
+    const hampersCalcRoot = el.querySelector('#hampers-calculator-root');
+    if (hampersCalcRoot && !hampersCalcRoot.hasAttribute('data-mounted')) {
+      hampersCalcRoot.setAttribute('data-mounted', 'true');
+      import('react-dom/client').then(({ createRoot }) => {
+        import('./hampers-ramadan/HampersRamadanCalculator').then(({ default: HampersRamadanCalculator }) => {
+          const root = createRoot(hampersCalcRoot);
+          root.render(React.createElement(HampersRamadanCalculator));
+        });
+      });
+    }
+
     const checklistRoot = el.querySelector('#bodycare-checklist-root');
     if (checklistRoot && !checklistRoot.hasAttribute('data-mounted')) {
       checklistRoot.setAttribute('data-mounted', 'true');

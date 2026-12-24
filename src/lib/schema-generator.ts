@@ -14,10 +14,15 @@ export interface SchemaPageData {
     dateModified?: string;
     author: string;
   };
+  service?: {
+    name: string;
+    serviceType: string;
+    description: string;
+  };
 }
 
 export function generatePageSchema(data: SchemaPageData) {
-  const { url, title, description, breadcrumbs, faqs, article, image } = data;
+  const { url, title, description, breadcrumbs, faqs, article, service, image } = data;
   const siteUrl = 'https://dreamlab.id';
   const fullUrl = url.startsWith('http')
     ? url
@@ -99,6 +104,20 @@ export function generatePageSchema(data: SchemaPageData) {
       datePublished: article.datePublished,
       dateModified: article.dateModified || article.datePublished,
       mainEntityOfPage: { '@id': `${cleanUrl}#webpage` },
+    });
+  }
+
+  if (service) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${cleanUrl}#service`,
+      name: service.name,
+      serviceType: service.serviceType,
+      url: cleanUrl,
+      description: service.description,
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Indonesia' },
+      ...(image ? { image } : {}),
     });
   }
 

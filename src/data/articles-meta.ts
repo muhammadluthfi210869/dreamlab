@@ -5211,6 +5211,23 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 14
   },
   {
+    "slug": "/jasa-maklon-hampers-ramadan",
+    "title": "Jasa Maklon Hampers Ramadan 2027: Skincare, Bodycare dan Parfum Custom Brand",
+    "publishDate": "2026-12-24T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "jasa maklon hampers ramadan",
+      "maklon hampers ramadan 2027",
+      "maklon gift set kosmetik"
+    ],
+    "featuredImage": "/images/jasa-maklon-hampers-ramadan/hero-hampers-ramadan-2027.webp",
+    "excerpt": "Maklon hampers skincare, bodycare dan parfum Ramadan 2027 bersama Dreamlab. Konsultasikan custom formula, kemasan, MOQ dan harga produksi.",
+    "readingMinutes": 6
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",
