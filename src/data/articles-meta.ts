@@ -5228,6 +5228,24 @@ export const articlesMeta: ArticleMeta[] =
     "readingMinutes": 6
   },
   {
+    "slug": "/peluang-bisnis-tone-up-body-lotion",
+    "title": "Peluang Bisnis Tone Up Body Lotion 2027: 5 Ide Formula untuk Membangun Brand Bodycare",
+    "publishDate": "2026-12-24T00:00:00+00:00",
+    "author": "Dreamlab Maklon Kosmetik",
+    "categories": [
+      "Tren & Inovasi",
+      "Maklon Kosmetik"
+    ],
+    "tags": [
+      "peluang bisnis tone up body lotion",
+      "tone up body lotion 2027",
+      "maklon body lotion"
+    ],
+    "featuredImage": "/images/artikel-peluang-bisnis-tone-up-body-lotion/hero-tone-up-body-lotion-2027.webp",
+    "excerpt": "Temukan 5 ide produk tone up body lotion, rekomendasi bahan aktif, target pasar, dan simulasi HPP untuk membangun brand bodycare bersama Dreamlab.",
+    "readingMinutes": 6
+  },
+  {
     "slug": "/jasa-maklon-kosmetik-di-jember",
     "title": "Jasa Maklon Kosmetik Jember | Free Custom Formula",
     "publishDate": "2026-09-02T00:00:00+00:00",

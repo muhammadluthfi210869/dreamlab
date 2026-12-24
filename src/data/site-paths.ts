@@ -422,6 +422,7 @@ export const SITE_PATHS: string[] = [
   "peluang-bisnis-hair-care-keratin",
   "peluang-bisnis-parfum",
   "peluang-bisnis-skincare-irt",
+  "peluang-bisnis-tone-up-body-lotion",
   "peluang-brand-skincare-purwokerto",
   "peluang-feminim-care-dalam-bisnis-pasar-yang-menjanjikan",
   "pengganti-hydroquinone-flek-hitam-aman",
